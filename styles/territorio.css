@@ -1,0 +1,492 @@
+/* ==========================================================================
+   SIE-X · Selección 4: EL TERRITORIO COMO PROTAGONISTA
+   "De Macaravita para el mundo."
+   Galería cristalina del cielo real de Macaravita + 5 escalas territoriales.
+   Cumplimiento estricto: HEX oficiales, 60/25/10/5, Arial único, WCAG AA.
+   ========================================================================== */
+
+.territorio-section {
+  position: relative;
+  background-color: var(--siex-bruma);
+  color: var(--siex-grafito);
+  padding: clamp(3.75rem, 7vw, 6rem) 0 clamp(4.25rem, 7.5vw, 6.25rem);
+  scroll-margin-top: 76px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Atmósfera suave sobre Bruma */
+.territorio-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 44% at 12% 14%, rgba(7, 84, 188, 0.09) 0%, rgba(234, 241, 251, 0) 68%),
+    radial-gradient(ellipse 50% 42% at 88% 76%, rgba(0, 147, 69, 0.08) 0%, rgba(234, 241, 251, 0) 68%);
+}
+
+.territorio-section .portal-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Encabezado de sección */
+.territorio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.territorio-header-main {
+  max-width: 720px;
+}
+
+/* Píldora cristalina clara (Verde Bosque #00703A sobre claro -> WCAG AA) */
+.territorio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.9rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(234, 241, 251, 0.78) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    0 8px 18px rgba(10, 27, 61, 0.08),
+    -4px 4px 12px rgba(7, 84, 188, 0.08);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--siex-bosque);
+}
+
+.territorio-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--siex-noche);
+}
+
+.territorio-scale-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--siex-radius-pill);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    0 8px 18px rgba(10, 27, 61, 0.08);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--siex-noche);
+}
+
+.territorio-scale-sep {
+  color: var(--siex-azul);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Galería Liquid Glass de 4 fotografías reales del cielo de Macaravita
+   ========================================================================== */
+.sky-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 195px;
+  gap: 1.15rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+/* Composición editorial asimétrica (4 fotos en 2 filas equilibradas) */
+.sky-frame {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: var(--siex-noche);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.65),
+    0 18px 40px rgba(10, 27, 61, 0.16),
+    -8px 8px 22px rgba(7, 84, 188, 0.14),
+    8px 8px 22px rgba(242, 182, 50, 0.1);
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  transition:
+    transform 280ms var(--siex-ease-entrance),
+    box-shadow 280ms var(--siex-ease-entrance);
+}
+
+.sky-frame:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.82),
+    0 24px 50px rgba(10, 27, 61, 0.24),
+    -10px 10px 26px rgba(7, 84, 188, 0.2),
+    10px 10px 26px rgba(242, 182, 50, 0.14);
+}
+
+.sky-frame--hero {
+  grid-column: span 6;
+  grid-row: span 2;
+}
+
+.sky-frame--top {
+  grid-column: span 6;
+  grid-row: span 1;
+}
+
+.sky-frame--sub {
+  grid-column: span 3;
+  grid-row: span 1;
+}
+
+.sky-frame--sub-wide {
+  grid-column: span 3;
+  grid-row: span 1;
+}
+
+.sky-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 520ms var(--siex-ease-entrance);
+}
+
+.sky-frame:hover img {
+  transform: scale(1.045);
+}
+
+/* Degradado inferior en Noche Macaravita para contraste WCAG AAA del pie de foto */
+.sky-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 27, 61, 0.88) 0%,
+    rgba(10, 27, 61, 0.25) 42%,
+    rgba(10, 27, 61, 0) 75%
+  );
+  pointer-events: none;
+}
+
+.sky-frame-caption {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.85rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(10, 27, 61, 0.72);
+  border: 1px solid rgba(234, 241, 251, 0.26);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--siex-blanco);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sky-frame-zoom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(7, 84, 188, 0.78);
+  color: var(--siex-blanco);
+  flex-shrink: 0;
+}
+
+.sky-frame-zoom svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ==========================================================================
+   5 Escalas de proyección territorial (Macaravita -> Comunidad internacional)
+   Rejilla de 6 columnas en PC: 3 tarjetas arriba (span 2) + 2 tarjetas abajo (span 3)
+   ========================================================================== */
+.escalas-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.escala-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.6rem 1.7rem;
+}
+
+.escala-card--wide {
+  grid-column: span 3;
+}
+
+.escala-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Insignia numérica de escala sobre claro (Azul Frontera + blanco: 7,0:1) */
+.escala-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--siex-radius-pill);
+  background-color: var(--siex-azul);
+  color: var(--siex-blanco);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.escala-badge--verde {
+  background-color: var(--siex-bosque);
+}
+
+.escala-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--siex-noche);
+}
+
+.escala-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--siex-grafito);
+}
+
+.escala-bar {
+  height: 3px;
+  width: 48px;
+  border-radius: var(--siex-radius-pill);
+  background-color: var(--siex-azul);
+}
+
+.escala-bar--verde {
+  background-color: var(--siex-verde);
+}
+
+/* Tarjeta 05 · Comunidad internacional (Liquid Glass oscuro en Noche Macaravita) */
+.escala-card--global {
+  background: linear-gradient(
+    140deg,
+    rgba(10, 27, 61, 0.96) 0%,
+    rgba(10, 27, 61, 0.92) 56%,
+    rgba(7, 84, 188, 0.46) 100%
+  );
+  color: var(--siex-bruma);
+}
+
+.escala-card--global .escala-num-oro {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--siex-oro);
+  letter-spacing: 0.04em;
+}
+
+.escala-card--global .escala-title {
+  color: var(--siex-blanco);
+}
+
+.escala-card--global .escala-text {
+  color: var(--siex-bruma);
+}
+
+.escala-global-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(234, 241, 251, 0.16);
+}
+
+.escala-global-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--siex-bruma);
+}
+
+/* ==========================================================================
+   Visor ampliado (Lightbox Liquid Glass accesible)
+   ========================================================================== */
+.sky-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(10, 27, 61, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.sky-lightbox[hidden] {
+  display: none;
+}
+
+.sky-lightbox-dialog {
+  position: relative;
+  width: min(980px, 100%);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sky-lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sky-lightbox-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+}
+
+.sky-lightbox-figure {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--siex-noche);
+  max-height: 72vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sky-lightbox-figure img {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  display: block;
+}
+
+.sky-lightbox-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sky-lightbox-counter {
+  margin: 0 auto;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--siex-bruma);
+}
+
+/* ==========================================================================
+   Responsivo: PC, Tablet y Celular
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .territorio-section {
+    scroll-margin-top: 112px;
+  }
+  .sky-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 230px;
+  }
+  .sky-frame--hero,
+  .sky-frame--top,
+  .sky-frame--sub,
+  .sky-frame--sub-wide {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .escalas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .escala-card,
+  .escala-card--wide {
+    grid-column: span 1;
+  }
+  .escala-card--global {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .territorio-section {
+    scroll-margin-top: 144px;
+  }
+  .sky-gallery {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+    gap: 0.9rem;
+  }
+  .sky-frame--hero,
+  .sky-frame--top,
+  .sky-frame--sub,
+  .sky-frame--sub-wide {
+    grid-column: span 1;
+    height: 220px;
+  }
+  .sky-frame--hero {
+    height: 245px;
+  }
+  .escalas-grid {
+    grid-template-columns: 1fr;
+  }
+  .escala-card,
+  .escala-card--wide,
+  .escala-card--global {
+    grid-column: span 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-frame,
+  .sky-frame img {
+    transition: none;
+  }
+}

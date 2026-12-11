@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SIE-X · Observatorio Astrofísico de Macaravita</title>
+  <meta
+    name="description"
+    content="SIE-X: modelo de desarrollo territorial en Macaravita, Santander, Colombia. Ciencia, educación, tecnología e innovación impulsadas por la Fundación Edbertho Leal Quirós."
+  >
+  <link rel="canonical" href="https://proyectosiex.org/">
+  <meta name="theme-color" content="#0A1B3D">
+
+  <!-- Open Graph y tarjetas para redes sociales (WhatsApp, Facebook, LinkedIn, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="SIE-X · Fundación Edbertho Leal Quirós">
+  <meta property="og:title" content="SIE-X · Ciencia y conocimiento al servicio del desarrollo territorial">
+  <meta
+    property="og:description"
+    content="Modelo de desarrollo territorial nacido en Macaravita, Santander, Colombia: observatorio astrofísico, planetario híbrido, laboratorios ambientales, educación y turismo científico."
+  >
+  <meta property="og:url" content="https://proyectosiex.org/">
+  <meta property="og:image" content="https://proyectosiex.org/assets/img/cielo-macaravita-via-lactea.jpg">
+  <meta property="og:image:alt" content="Vía Láctea y cielo profundo sobre Macaravita, Santander, Colombia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SIE-X · Observatorio Astrofísico de Macaravita">
+  <meta
+    name="twitter:description"
+    content="El futuro del territorio nace en su gente. Ciencia, educación, tecnología e innovación desde Macaravita para el mundo."
+  >
+  <meta name="twitter:image" content="https://proyectosiex.org/assets/img/cielo-macaravita-via-lactea.jpg">
+
+  <!-- Datos estructurados JSON-LD diferenciando Fundación Edbertho Leal Quirós y SIE-X -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NGO",
+        "@id": "https://proyectosiex.org/#fundacion",
+        "name": "Fundación Edbertho Leal Quirós",
+        "url": "https://proyectosiex.org/",
+        "email": "contacto@proyectosiex.org",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Macaravita",
+          "addressRegion": "Santander",
+          "addressCountry": "CO"
+        }
+      },
+      {
+        "@type": "ResearchProject",
+        "@id": "https://proyectosiex.org/#siex",
+        "name": "SIE-X · Observatorio Astrofísico de Macaravita",
+        "alternateName": "SIE-X",
+        "description": "Modelo integral de desarrollo territorial basado en ciencia, investigación, educación, tecnología, conservación ambiental y turismo científico en Macaravita, Santander, Colombia.",
+        "url": "https://proyectosiex.org/",
+        "logo": "https://proyectosiex.org/assets/img/logo-siex.png",
+        "founder": { "@id": "https://proyectosiex.org/#fundacion" },
+        "location": {
+          "@type": "Place",
+          "name": "Macaravita, Provincia de García Rovira, Santander, Colombia"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://proyectosiex.org/#fundador",
+        "name": "Dr. Edbertho Leal Quirós",
+        "jobTitle": "Físico Puro · Doctor en Ingeniería Nuclear · Visionario de SIE-X",
+        "image": "https://proyectosiex.org/assets/img/dr-edbertho-leal-quiros.jpg",
+        "alumniOf": [
+          "University of Missouri",
+          "University of California, Los Angeles (UCLA)",
+          "Universidad Nacional de Colombia"
+        ],
+        "affiliation": { "@id": "https://proyectosiex.org/#fundacion" }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="assets/img/logo-siex.png">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/glass-ui.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/inicio.css">
+  <link rel="stylesheet" href="styles/por-que-nace.css">
+  <link rel="stylesheet" href="styles/que-construimos.css">
+  <link rel="stylesheet" href="styles/territorio.css">
+  <link rel="stylesheet" href="styles/modelo-siex.css">
+  <link rel="stylesheet" href="styles/que-es-siex.css">
+  <link rel="stylesheet" href="styles/comunidad.css">
+  <link rel="stylesheet" href="styles/causas-siex.css">
+  <link rel="stylesheet" href="styles/dr-edbertho.css">
+  <link rel="stylesheet" href="styles/contacto.css">
+  <noscript><style>.entry-gate { display: none !important; }</style></noscript>
+</head>
+<body class="is-intro-pending">
+  <!-- ======================================================================
+       INTERFAZ DE ENTRADA PURA (4,5 s automático sin botones; omitida en enlaces profundos)
+       ====================================================================== -->
+  <section class="entry-gate" id="entry-gate" aria-label="Animación de bienvenida SIE-X" data-i18n-aria-label="entry.aria">
+    <div class="entry-backdrop" aria-hidden="true"></div>
+    <canvas class="entry-stars-canvas" id="entry-stars-canvas" aria-hidden="true"></canvas>
+
+    <!-- Logotipo oficial animado tal cual el video de referencia, completo y sin cortes -->
+    <div class="entry-logo-stage" id="entry-logo-stage">
+      <video
+        id="entry-video-a"
+        class="entry-video entry-video--active"
+        src="assets/video/siex-hero-loop.mp4"
+        poster="assets/img/cielo-macaravita-via-lactea.jpg"
+        muted
+        playsinline
+        preload="auto"
+        aria-label="Animación oficial del logotipo SIE-X"
+        data-i18n-aria-label="entry.videoAria"
+      ></video>
+      <video
+        id="entry-video-b"
+        class="entry-video entry-video--incoming"
+        src="assets/video/siex-hero-loop.mp4"
+        muted
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></video>
+      <div class="entry-edge-blend" aria-hidden="true"></div>
+      <div class="entry-ready-veil" aria-hidden="true"></div>
+    </div>
+
+    <!-- Botón discreto de cierre (oculto en la apertura automática; visible solo al repetir "Intro") -->
+    <button
+      type="button"
+      class="siex-glass-icon entry-close-btn"
+      id="btn-close-intro"
+      aria-label="Volver al contenido principal"
+      title="Cerrar animación"
+      data-i18n-aria-label="entry.closeAria"
+      data-i18n-title="entry.closeTitle"
+      hidden
+    >
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 5L15 15M15 5L5 15" />
+      </svg>
+    </button>
+
+    <!-- Línea sutil de avance en la base -->
+    <div class="entry-rhythm-track" aria-hidden="true">
+      <div class="entry-rhythm-bar" id="entry-rhythm-bar"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PORTAL WEB — Siempre presente e indexable en el DOM (SEO y accesibilidad)
+       ====================================================================== -->
+  <div class="portal-shell" id="portal-shell">
+    <a class="skip-link" href="#inicio" data-i18n="skip.main">Saltar al contenido principal</a>
+    <!-- Barra superior institucional -->
+    <header class="portal-header" id="portal-header">
+      <div class="portal-header-inner">
+        <a class="portal-brand" href="#inicio" aria-label="SIE-X — Inicio" data-i18n-aria-label="brand.aria">
+          <img
+            class="siex-logo-png"
+            src="assets/img/logo-siex.png"
+            alt="Logo SIE-X"
+            data-i18n-alt="brand.logoAlt"
+            width="550"
+            height="373"
+          >
+          <span class="portal-brand-text">
+            <span class="portal-brand-name">SIE-X</span>
+            <span class="portal-brand-sub">Macaravita, Santander · Colombia</span>
+          </span>
+        </a>
+
+        <nav class="portal-nav" id="portal-nav" aria-label="Navegación principal" data-i18n-aria-label="nav.aria">
+          <div class="portal-nav-capsule">
+            <a class="portal-nav-link" href="#inicio" aria-current="page" data-i18n="nav.inicio">Inicio</a>
+            <a class="portal-nav-link" href="#por-que-nace" data-i18n="nav.porQue">¿Por qué nace SIE-X?</a>
+            <a class="portal-nav-link" href="#que-construimos" data-i18n="nav.construyendo">¿Qué estamos construyendo?</a>
+            <a class="portal-nav-link" href="#territorio" data-i18n="nav.territorio">El territorio</a>
+            <a class="portal-nav-link" href="#modelo-siex" data-i18n="nav.modelo">El modelo SIE-X</a>
+            <a class="portal-nav-link" href="#que-es-siex" data-i18n="nav.queEs">Qué es SIE-X</a>
+            <a class="portal-nav-link" href="#comunidad" data-i18n="nav.comunidad">Comunidad</a>
+            <a class="portal-nav-link" href="#causas-siex" data-i18n="nav.causas">Causas SIE-X</a>
+            <a class="portal-nav-link" href="#fundador" data-i18n="nav.fundador">Fundador</a>
+          </div>
+        </nav>
+
+        <div class="portal-header-actions">
+          <!-- Suiche Liquid Glass ES / EN -->
+          <button
+            type="button"
+            class="siex-lang-switch"
+            id="btn-lang-switch"
+            role="switch"
+            aria-checked="false"
+            aria-label="Cambiar idioma a inglés"
+            title="Cambiar idioma (ES / EN)"
+          >
+            <span class="siex-lang-track" aria-hidden="true">
+              <span class="siex-lang-thumb"></span>
+              <span class="siex-lang-code siex-lang-code--es">ES</span>
+              <span class="siex-lang-code siex-lang-code--en">EN</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="portal-menu-toggle"
+            id="btn-portal-menu"
+            aria-expanded="false"
+            aria-controls="portal-nav"
+            aria-label="Abrir o cerrar menú de secciones"
+            data-i18n-aria-label="header.menuAria"
+          >
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" />
+            </svg>
+            <span data-i18n="header.menu">Menú</span>
+          </button>
+
+          <button
+            type="button"
+            class="portal-intro-btn"
+            data-action="return-intro"
+            title="Volver a la animación de entrada"
+            data-i18n-title="header.introTitle"
+          >
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10A5.5 5.5 0 1 1 6.2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M4.5 6.5V10.2H8.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span data-i18n="header.intro">Intro</span>
+          </button>
+
+          <a class="siex-glass-btn siex-glass-btn--primary siex-glass-btn--sm" href="#contacto" data-open-form="contacto">
+            <span data-i18n="header.contacto">Contacto</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección única integrada: Inicio -->
+    <main>
+      <section id="inicio" aria-labelledby="inicio-titulo">
+        <!-- Parte superior sobre Noche Macaravita (#0A1B3D) -->
+        <div class="inicio-top">
+          <div class="portal-container">
+            <div class="inicio-hero-grid">
+              <div>
+                <p class="siex-glass-pill inicio-eyebrow">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="inicio.eyebrow">Inicio · Macaravita, Santander, Colombia</span>
+                </p>
+
+                <h1 class="inicio-title" id="inicio-titulo" data-i18n="inicio.title">
+                  El futuro del territorio nace en su gente.
+                </h1>
+
+                <p class="inicio-subtitle" data-i18n="inicio.subtitle">
+                  Ciencia, educación, tecnología e innovación para transformar el territorio.
+                </p>
+
+                <!-- Rutas de acción directas integradas en el inicio -->
+                <div class="inicio-cta-group">
+                  <div class="siex-glass-shell">
+                    <a
+                      class="siex-glass-btn siex-glass-btn--cta"
+                      href="#contacto"
+                      data-open-form="participa"
+                    >
+                      <span data-i18n="inicio.ctaParticipa">Participar en SIE-X</span>
+                      <svg class="entry-btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </a>
+                  </div>
+
+                  <a
+                    class="siex-glass-btn siex-glass-btn--primary"
+                    href="#contacto"
+                    data-open-form="contacto"
+                  >
+                    <span data-i18n="inicio.ctaContacto">Contacto institucional</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Recuadro Liquid Glass con la definición territorial -->
+              <article class="siex-glass-card inicio-identity-card" aria-label="Modelo de desarrollo territorial SIE-X" data-i18n-aria-label="inicio.cardAria">
+                <div class="inicio-card-top">
+                  <span class="inicio-card-tag" data-i18n="inicio.cardTag">Modelo de desarrollo territorial</span>
+                  <img
+                    class="siex-logo-png siex-logo-png--card"
+                    src="assets/img/logo-siex.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                </div>
+
+                <p class="inicio-card-body" data-i18n="inicio.cardBody">
+                  SIE-X es un modelo de desarrollo territorial que nace en Macaravita, Santander,
+                  Colombia, y busca convertir los recursos, el talento y las capacidades locales en
+                  oportunidades para transformar una región.
+                </p>
+
+                <div class="inicio-card-meta">
+                  <span class="inicio-meta-accent">
+                    <span class="inicio-dot" aria-hidden="true"></span>
+                    <span>Fundación Edbertho Leal Quirós</span>
+                  </span>
+                  <span data-i18n="inicio.cardObservatory">Observatorio Astrofísico de Macaravita</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque inferior integrado en Bento Liquid Glass sobre Bruma (#EAF1FB) -->
+        <div class="inicio-bento-wrap">
+          <div class="portal-container">
+            <div class="inicio-bento-grid">
+              <!-- Recuadro cristalino claro: propuesta integrada + 6 ejes en cápsulas -->
+              <article class="siex-glass-card siex-glass-card--light inicio-propuesta-card">
+                <div>
+                  <p class="inicio-kicker-light" data-i18n="inicio.kickerLight">Propuesta integrada para las comunidades</p>
+                  <p class="inicio-lead-light" data-i18n="inicio.leadLight">
+                    Integramos ciencia, investigación, educación, tecnología, conservación ambiental
+                    y turismo científico en una propuesta que conecta el conocimiento con las
+                    necesidades y oportunidades de las comunidades.
+                  </p>
+                </div>
+
+                <div class="inicio-axes-chips" aria-label="Componentes integrados de SIE-X" data-i18n-aria-label="inicio.axesAria">
+                  <span class="inicio-axis-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3" />
+                      <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)" />
+                      <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)" />
+                    </svg>
+                    <span data-i18n="inicio.axis1">Ciencia</span>
+                  </span>
+
+                  <span class="inicio-axis-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="6.5" />
+                      <path d="M16 16L20.5 20.5" />
+                    </svg>
+                    <span data-i18n="inicio.axis2">Investigación</span>
+                  </span>
+
+                  <span class="inicio-axis-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 9L12 4.5L21 9L12 13.5L3 9Z" />
+                      <path d="M6.5 11V16C6.5 17.4 9 19 12 19C15 19 17.5 17.4 17.5 16V11" />
+                    </svg>
+                    <span data-i18n="inicio.axis3">Educación</span>
+                  </span>
+
+                  <span class="inicio-axis-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="6.5" y="6.5" width="11" height="11" rx="2" />
+                      <path d="M9.5 3.5V6.5M14.5 3.5V6.5M9.5 17.5V20.5M14.5 17.5V20.5M3.5 9.5H6.5M3.5 14.5H6.5M17.5 9.5H20.5M17.5 14.5H20.5" />
+                    </svg>
+                    <span data-i18n="inicio.axis4">Tecnología</span>
+                  </span>
+
+                  <span class="inicio-axis-chip inicio-axis-chip--verde">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 19C5 11.5 10 6 19 5C18 14 12.5 19 5 19Z" />
+                      <path d="M5 19L13 11" />
+                    </svg>
+                    <span data-i18n="inicio.axis5">Conservación ambiental</span>
+                  </span>
+
+                  <span class="inicio-axis-chip inicio-axis-chip--verde">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M12 6.5L14.2 10.8L18.5 12L14.2 13.2L12 17.5L9.8 13.2L5.5 12L9.8 10.8L12 6.5Z" />
+                    </svg>
+                    <span data-i18n="inicio.axis6">Turismo científico</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- Recuadro cristalino oscuro integrado: convicción territorial -->
+              <article class="siex-glass-card inicio-vision-card">
+                <div class="inicio-vision-top">
+                  <span class="inicio-card-tag" data-i18n="inicio.visionTag">Desarrollo sostenible</span>
+                  <span class="inicio-vision-mark" aria-hidden="true">“</span>
+                </div>
+
+                <blockquote class="inicio-vision-quote" data-i18n="inicio.visionQuote">
+                  Creemos que el desarrollo sostenible de un territorio no se construye desde afuera
+                  ni se limita a la ejecución de grandes obras. Se construye fortaleciendo a su
+                  gente, generando conocimiento, desarrollando capacidades y creando oportunidades
+                  que puedan permanecer y multiplicarse.
+                </blockquote>
+
+                <div class="inicio-vision-footer">
+                  <div class="inicio-vision-tags">
+                    <span class="inicio-mini-tag" data-i18n="inicio.tag1">Fortalecer</span>
+                    <span class="inicio-mini-tag" data-i18n="inicio.tag2">Conocer</span>
+                    <span class="inicio-mini-tag" data-i18n="inicio.tag3">Capacitar</span>
+                    <span class="inicio-mini-tag" data-i18n="inicio.tag4">Multiplicar</span>
+                  </div>
+                  <img
+                    class="siex-logo-png siex-logo-png--card"
+                    src="assets/img/logo-siex.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 2: ¿POR QUÉ NACE SIE-X? (Sección única integrada)
+           ================================================================== -->
+      <section class="por-que-section" id="por-que-nace" aria-labelledby="por-que-titulo">
+        <div class="portal-container">
+          <header class="por-que-header">
+            <p class="siex-glass-pill por-que-eyebrow">
+              <span class="inicio-dot" aria-hidden="true"></span>
+              <span data-i18n="porque.eyebrow">¿Por qué nace SIE-X? · Provincia de García Rovira</span>
+            </p>
+            <h2 class="por-que-title" id="por-que-titulo" data-i18n="porque.title">
+              El desarrollo de una región comienza cuando descubre lo que es capaz de construir.
+            </h2>
+          </header>
+
+          <!-- Secuencia narrativa en 3 recuadros Liquid Glass -->
+          <div class="por-que-grid">
+            <article class="siex-glass-card por-que-card">
+              <div>
+                <div class="por-que-card-head">
+                  <span class="por-que-num" aria-hidden="true">01</span>
+                  <span class="por-que-icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3L4 8.5V15.5L12 21L20 15.5V8.5L12 3Z" />
+                      <path d="M12 12L20 8.5M12 12V21M12 12L4 8.5" />
+                    </svg>
+                  </span>
+                </div>
+                <p class="por-que-step-label" data-i18n="porque.s1Label">El potencial rural</p>
+                <p class="por-que-card-text" data-i18n="porque.s1Text">
+                  En muchas regiones rurales de Colombia existen recursos naturales, talento humano,
+                  conocimientos, tradiciones y capacidades que no han encontrado suficientes
+                  oportunidades para convertirse en motores de desarrollo.
+                </p>
+              </div>
+              <div class="por-que-accent-bar" aria-hidden="true"></div>
+            </article>
+
+            <article class="siex-glass-card por-que-card por-que-card--territorio">
+              <div>
+                <div class="por-que-card-head">
+                  <span class="por-que-num" aria-hidden="true">02</span>
+                  <span class="por-que-icon-badge por-que-icon-badge--verde" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 18L9.5 8.5L14 14L17 10.5L21 18H3Z" />
+                      <circle cx="16.5" cy="6.5" r="1.5" />
+                    </svg>
+                  </span>
+                </div>
+                <p class="por-que-step-label" data-i18n="porque.s2Label">Macaravita · García Rovira</p>
+                <p class="por-que-card-text" data-i18n="porque.s2Text">
+                  Macaravita, en la provincia de García Rovira, es un territorio con condiciones
+                  geográficas, ambientales y humanas que representan una oportunidad para construir
+                  una experiencia diferente.
+                </p>
+              </div>
+              <div class="por-que-accent-bar por-que-accent-bar--verde" aria-hidden="true"></div>
+            </article>
+
+            <article class="siex-glass-card por-que-card por-que-card--conexion">
+              <div>
+                <div class="por-que-card-head">
+                  <span class="por-que-num" aria-hidden="true">03</span>
+                  <img
+                    class="siex-logo-png siex-logo-png--card"
+                    src="assets/img/logo-siex.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                </div>
+                <p class="por-que-step-label" data-i18n="porque.s3Label">Conexión con el conocimiento</p>
+                <p class="por-que-card-text" data-i18n="porque.s3Text">
+                  SIE-X nace para conectar esas capacidades con la ciencia, la tecnología, la
+                  educación y la innovación, demostrando que los territorios rurales también pueden
+                  convertirse en escenarios de investigación, generación de conocimiento,
+                  emprendimiento y desarrollo.
+                </p>
+              </div>
+              <div class="por-que-accent-bar por-que-accent-bar--oro" aria-hidden="true"></div>
+            </article>
+          </div>
+
+          <!-- Recuadro destacado de cierre generacional -->
+          <article class="siex-glass-card por-que-closing-card" aria-label="Compromiso con las nuevas generaciones" data-i18n-aria-label="porque.closingAria">
+            <div>
+              <p class="por-que-closing-eyebrow">
+                <span class="inicio-dot" aria-hidden="true"></span>
+                <span data-i18n="porque.closingEyebrow">Compromiso con las nuevas generaciones</span>
+              </p>
+              <p class="por-que-closing-lead" data-i18n="porque.closingLead">
+                No queremos que las nuevas generaciones tengan que abandonar su territorio para
+                encontrar oportunidades.
+              </p>
+              <p class="por-que-closing-emphasis" data-i18n="porque.closingEmphasis">
+                Queremos contribuir a que encuentren razones para aprender, crecer, crear y
+                construir su futuro desde él.
+              </p>
+            </div>
+
+            <div class="por-que-closing-aside">
+              <div class="por-que-closing-brand">
+                <img
+                  class="siex-logo-png siex-logo-png--card"
+                  src="assets/img/logo-siex.png"
+                  alt=""
+                  aria-hidden="true"
+                >
+                <span class="por-que-closing-brand-name">SIE-X</span>
+              </div>
+
+              <div class="por-que-horizons" aria-label="Horizontes para las nuevas generaciones" data-i18n-aria-label="porque.horizonsAria">
+                <span class="por-que-horizon-pill">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="porque.h1">Aprender</span>
+                </span>
+                <span class="por-que-horizon-pill">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="porque.h2">Crecer</span>
+                </span>
+                <span class="por-que-horizon-pill">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="porque.h3">Crear</span>
+                </span>
+                <span class="por-que-horizon-pill">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="porque.h4">Construir futuro</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 3: ¿QUÉ ESTAMOS CONSTRUYENDO? (Interfaz interactiva)
+           ================================================================== -->
+      <section class="construyendo-section" id="que-construimos" aria-labelledby="construyendo-titulo">
+        <canvas class="construyendo-wave-canvas" id="construyendo-wave-canvas" aria-hidden="true"></canvas>
+        <div class="construyendo-horizon" aria-hidden="true"></div>
+
+        <div class="portal-container">
+          <header class="construyendo-header">
+            <p class="siex-glass-pill construyendo-eyebrow">
+              <span class="inicio-dot" aria-hidden="true"></span>
+              <span data-i18n="construyendo.eyebrow">¿Qué estamos construyendo?</span>
+            </p>
+            <h2 class="construyendo-title" id="construyendo-titulo" data-i18n="construyendo.title">
+              Un proyecto científico que evoluciona hacia un modelo integral de desarrollo territorial.
+            </h2>
+            <p class="construyendo-subtitle" data-i18n="construyendo.subtitle">
+              SIE-X integra componentes que se complementan y fortalecen entre sí:
+            </p>
+          </header>
+
+          <!-- Selector rápido de los 5 componentes -->
+          <div class="construyendo-tabs" role="tablist" aria-label="Componentes integrados de SIE-X" data-i18n-aria-label="construyendo.tabsAria">
+            <button type="button" class="construyendo-tab" role="tab" aria-selected="true" data-index="0">
+              <span class="construyendo-tab-num">01</span>
+              <span data-i18n="construyendo.tab1">Observatorio</span>
+            </button>
+            <button type="button" class="construyendo-tab" role="tab" aria-selected="false" data-index="1">
+              <span class="construyendo-tab-num">02</span>
+              <span data-i18n="construyendo.tab2">Planetario</span>
+            </button>
+            <button type="button" class="construyendo-tab" role="tab" aria-selected="false" data-index="2">
+              <span class="construyendo-tab-num">03</span>
+              <span data-i18n="construyendo.tab3">Laboratorios</span>
+            </button>
+            <button type="button" class="construyendo-tab" role="tab" aria-selected="false" data-index="3">
+              <span class="construyendo-tab-num">04</span>
+              <span data-i18n="construyendo.tab4">Educación</span>
+            </button>
+            <button type="button" class="construyendo-tab" role="tab" aria-selected="false" data-index="4">
+              <span class="construyendo-tab-num">05</span>
+              <span data-i18n="construyendo.tab5">Turismo científico</span>
+            </button>
+          </div>
+
+          <!-- Escenario interactivo de recuadros holográficos (deslizable / clicable) -->
+          <div
+            class="construyendo-stage"
+            id="construyendo-stage"
+            role="region"
+            aria-roledescription="carrusel"
+            data-i18n-roledescription="construyendo.stageRoleDesc"
+            aria-label="Recuadros interactivos de los componentes de SIE-X"
+            data-i18n-aria-label="construyendo.stageAria"
+          >
+            <button
+              type="button"
+              class="siex-glass-icon carousel-arrow carousel-arrow--prev"
+              id="carousel-prev"
+              aria-label="Componente anterior"
+              data-i18n-aria-label="construyendo.prevAria"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="carousel-viewport">
+              <!-- 01 · Observatorio astrofísico -->
+              <article class="holo-card" data-pos="0" tabindex="0" aria-label="Observatorio astrofísico" data-i18n-aria-label="construyendo.c1Aria">
+                <div class="holo-card-top">
+                  <span class="holo-card-index">01 / 05</span>
+                  <span class="holo-card-badge" data-i18n="construyendo.c1Badge">Astronomía</span>
+                </div>
+
+                <div class="holo-visual" aria-hidden="true">
+                  <svg class="holo-svg" viewBox="0 0 180 156" fill="none">
+                    <!-- Estrellas centelleantes -->
+                    <path class="fill-oro anim-twinkle" d="M40 34L42.2 40.8L49 43L42.2 45.2L40 52L37.8 45.2L31 43L37.8 40.8L40 34Z" />
+                    <path class="fill-bruma anim-twinkle-delay" d="M142 36L143.6 40.4L148 42L143.6 43.6L142 48L140.4 43.6L136 42L140.4 40.4L142 36Z" />
+                    <circle class="fill-bruma anim-twinkle" cx="128" cy="24" r="2" />
+                    <circle class="fill-bruma anim-twinkle-delay" cx="56" cy="26" r="1.8" />
+                    <!-- Telescopio emergiendo de la cúpula -->
+                    <path class="stroke-main" d="M106 54L126 30L135 37L115 61" />
+                    <path class="stroke-accent" d="M126 30L135 37" />
+                    <!-- Cúpula del observatorio -->
+                    <path class="stroke-main" d="M46 106A44 44 0 0 1 134 106" />
+                    <path class="stroke-main" d="M84 62.5A38 38 0 0 0 72 106" />
+                    <path class="stroke-main" d="M100 63.5A36 36 0 0 1 108 106" />
+                    <!-- Base cilíndrica y línea de horizonte -->
+                    <rect class="stroke-main" x="42" y="106" width="96" height="14" rx="4" />
+                    <path class="stroke-main" d="M52 120V134H128V120" />
+                    <path class="stroke-accent" d="M24 134H156" />
+                  </svg>
+                </div>
+
+                <div class="holo-copy">
+                  <h3 class="holo-card-title">
+                    <span class="holo-bullet" aria-hidden="true"></span>
+                    <span data-i18n="construyendo.c1Title">Observatorio astrofísico</span>
+                  </h3>
+                  <p class="holo-card-desc" data-i18n="construyendo.c1Desc">
+                    Espacio para observación astronómica, investigación científica y aprovechamiento
+                    de las condiciones naturales del territorio.
+                  </p>
+                </div>
+
+                <div class="holo-card-foot">
+                  <div class="holo-mini-tags">
+                    <span class="holo-mini-tag" data-i18n="construyendo.c1Tag1">Observación</span>
+                    <span class="holo-mini-tag" data-i18n="construyendo.c1Tag2">Investigación</span>
+                    <span class="holo-mini-tag" data-i18n="construyendo.c1Tag3">Cielo profundo</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 02 · Planetario híbrido -->
+              <article class="holo-card" data-pos="1" tabindex="-1" aria-label="Planetario híbrido" data-i18n-aria-label="construyendo.c2Aria">
+                <div class="holo-card-top">
+                  <span class="holo-card-index">02 / 05</span>
+                  <span class="holo-card-badge" data-i18n="construyendo.c2Badge">Inmersión</span>
+                </div>
+
+                <div class="holo-visual" aria-hidden="true">
+                  <svg class="holo-svg" viewBox="0 0 180 156" fill="none">
+                    <!-- Órbitas envolventes -->
+                    <ellipse class="stroke-accent" cx="90" cy="78" rx="74" ry="25" transform="rotate(-14 90 78)" />
+                    <ellipse class="stroke-main" cx="90" cy="82" rx="64" ry="20" transform="rotate(10 90 82)" stroke-dasharray="4 4" />
+                    <!-- Planetas con anillos -->
+                    <g class="anim-float">
+                      <circle class="stroke-main" cx="44" cy="48" r="9" />
+                      <ellipse class="stroke-main" cx="44" cy="48" rx="17" ry="4.5" transform="rotate(-22 44 48)" />
+                    </g>
+                    <g class="anim-float">
+                      <circle class="stroke-main" cx="140" cy="46" r="8" />
+                      <ellipse class="stroke-accent" cx="140" cy="46" rx="15" ry="4" transform="rotate(18 140 46)" />
+                    </g>
+                    <circle class="fill-oro anim-twinkle" cx="92" cy="24" r="3" />
+                    <!-- Domo geodésico del planetario -->
+                    <path class="stroke-main" d="M48 112A42 42 0 0 1 132 112" />
+                    <path class="stroke-accent" d="M62 112A28 42 0 0 1 90 70A28 42 0 0 1 118 112" />
+                    <path class="stroke-accent" d="M53 96H127" />
+                    <rect class="stroke-main" x="42" y="112" width="96" height="14" rx="4" />
+                    <path class="stroke-main" d="M30 126H150" />
+                  </svg>
+                </div>
+
+                <div class="holo-copy">
+                  <h3 class="holo-card-title">
+                    <span class="holo-bullet" aria-hidden="true"></span>
+                    <span data-i18n="construyendo.c2Title">Planetario híbrido</span>
+                  </h3>
+                  <p class="holo-card-desc" data-i18n="construyendo.c2Desc">
+                    Escenario de divulgación científica, educación inmersiva y experiencias para
+                    estudiantes, visitantes y comunidades.
+                  </p>
+                </div>
+
+                <div class="holo-card-foot">
+                  <div class="holo-mini-tags">
+                    <span class="holo-mini-tag" data-i18n="construyendo.c2Tag1">Divulgación</span>
+                    <span class="holo-mini-tag" data-i18n="construyendo.c2Tag2">Educación inmersiva</span>
+                    <span class="holo-mini-tag" data-i18n="construyendo.c2Tag3">Comunidad</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 03 · Laboratorios de investigación (4 líneas + gráfica telemetría) -->
+              <article class="holo-card holo-card--verde" data-pos="2" tabindex="-1" aria-label="Laboratorios de investigación" data-i18n-aria-label="construyendo.c3Aria">
+                <div class="holo-card-top">
+                  <span class="holo-card-index">03 / 05</span>
+                  <span class="holo-card-badge" data-i18n="construyendo.c3Badge">4 líneas</span>
+                </div>
+
+                <div class="holo-visual" aria-hidden="true">
+                  <svg class="holo-svg" viewBox="0 0 180 156" fill="none">
+                    <!-- Anillo de conexión cíclica -->
+                    <circle class="stroke-accent anim-spin-slow" cx="90" cy="78" r="46" stroke-dasharray="14 10" />
+                    <!-- Agua (arriba izquierda) -->
+                    <circle class="stroke-main" cx="56" cy="52" r="20" />
+                    <path class="stroke-main" d="M56 41C56 41 48 51 48 56A8 8 0 0 0 64 56C64 51 56 41 56 41Z" />
+                    <!-- Tierra (arriba derecha) -->
+                    <circle class="stroke-main" cx="124" cy="52" r="20" />
+                    <circle class="stroke-main" cx="124" cy="52" r="10" />
+                    <path class="stroke-accent" d="M114 52H134M124 42A13 13 0 0 1 124 62" />
+                    <!-- Aire (abajo izquierda) -->
+                    <circle class="stroke-main" cx="56" cy="106" r="20" />
+                    <path class="stroke-main" d="M44 103H63A3.5 3.5 0 1 0 60 98" />
+                    <path class="stroke-main" d="M46 109H66A3.5 3.5 0 1 1 63 114" />
+                    <!-- Fauna y flora (abajo derecha) -->
+                    <circle class="stroke-verde" cx="124" cy="106" r="20" />
+                    <path class="stroke-verde" d="M116 113C116 104 121 99 132 98C131 108 125 113 116 113Z" />
+                    <path class="stroke-main" d="M116 113L125 104" />
+                  </svg>
+                </div>
+
+                <div class="holo-copy">
+                  <h3 class="holo-card-title">
+                    <span class="holo-bullet holo-bullet--verde" aria-hidden="true"></span>
+                    <span data-i18n="construyendo.c3Title">Laboratorios de investigación</span>
+                  </h3>
+                  <p class="holo-card-desc" data-i18n="construyendo.c3Desc">
+                    Cuatro líneas de trabajo: agua, tierra, aire, y fauna y flora, orientadas al
+                    conocimiento, monitoreo y conservación del entorno.
+                  </p>
+                </div>
+
+                <div class="holo-card-foot">
+                  <!-- Mini gráfica científica de monitoreo (referencia de la animación) -->
+                  <svg class="holo-telemetry-svg" viewBox="0 0 320 36" fill="none" aria-hidden="true">
+                    <path d="M0 28H320" stroke="rgba(234,241,251,0.16)" stroke-width="1" />
+                    <path d="M4 26L46 18L88 22L134 10L178 19L224 12L268 17L316 8" stroke="#EAF1FB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M4 30L52 24L98 27L146 18L194 24L242 15L284 21L316 16" stroke="#009345" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="134" cy="10" r="2.8" fill="#F2B632" />
+                    <circle cx="242" cy="15" r="2.8" fill="#009345" />
+                  </svg>
+                </div>
+              </article>
+
+              <!-- 04 · Educación y formación tecnológica -->
+              <article class="holo-card" data-pos="-2" tabindex="-1" aria-label="Educación y formación tecnológica" data-i18n-aria-label="construyendo.c4Aria">
+                <div class="holo-card-top">
+                  <span class="holo-card-index">04 / 05</span>
+                  <span class="holo-card-badge" data-i18n="construyendo.c4Badge">Formación</span>
+                </div>
+
+                <div class="holo-visual" aria-hidden="true">
+                  <svg class="holo-svg" viewBox="0 0 180 156" fill="none">
+                    <!-- Ramas de circuito digital emergiendo del libro -->
+                    <path class="stroke-accent" d="M90 78V30" />
+                    <path class="stroke-main" d="M78 80V54L56 36V24" />
+                    <path class="stroke-main" d="M102 80V54L124 36V24" />
+                    <path class="stroke-accent" d="M66 84L42 66H30" />
+                    <path class="stroke-accent" d="M114 84L138 66H150" />
+                    <path class="stroke-main" d="M84 62L70 48" />
+                    <path class="stroke-main" d="M96 62L110 48" />
+                    <!-- Nodos luminosos -->
+                    <circle class="fill-oro anim-pulse-node" cx="90" cy="26" r="3.5" />
+                    <circle class="fill-bruma anim-pulse-node" cx="56" cy="22" r="3" />
+                    <circle class="fill-bruma anim-pulse-node" cx="124" cy="22" r="3" />
+                    <circle class="fill-bruma" cx="28" cy="66" r="2.8" />
+                    <circle class="fill-bruma" cx="152" cy="66" r="2.8" />
+                    <circle class="fill-bruma" cx="68" cy="46" r="2.5" />
+                    <circle class="fill-bruma" cx="112" cy="46" r="2.5" />
+                    <!-- Libro abierto luminoso -->
+                    <path class="stroke-main" d="M90 92C78 82 56 80 38 86V128C56 122 78 124 90 134C102 124 124 122 142 128V86C124 80 102 82 90 92Z" />
+                    <path class="stroke-main" d="M90 92V134" />
+                    <path class="stroke-accent" d="M48 97C61 94 74 95 82 100M48 108C61 105 74 106 82 111" />
+                    <path class="stroke-accent" d="M132 97C119 94 106 95 98 100M132 108C119 105 106 106 98 111" />
+                  </svg>
+                </div>
+
+                <div class="holo-copy">
+                  <h3 class="holo-card-title">
+                    <span class="holo-bullet" aria-hidden="true"></span>
+                    <span data-i18n="construyendo.c4Title">Educación y formación tecnológica</span>
+                  </h3>
+                  <p class="holo-card-desc" data-i18n="construyendo.c4Desc">
+                    Procesos para desarrollar capacidades científicas, tecnológicas y digitales,
+                    especialmente entre niños y jóvenes.
+                  </p>
+                </div>
+
+                <div class="holo-card-foot">
+                  <div class="holo-mini-tags">
+                    <span class="holo-mini-tag" data-i18n="construyendo.c4Tag1">Ciencia</span>
+                    <span class="holo-mini-tag" data-i18n="construyendo.c4Tag2">Tecnología</span>
+                    <span class="holo-mini-tag" data-i18n="construyendo.c4Tag3">Niños y jóvenes</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 05 · Turismo científico y de naturaleza -->
+              <article class="holo-card holo-card--verde" data-pos="-1" tabindex="-1" aria-label="Turismo científico y de naturaleza" data-i18n-aria-label="construyendo.c5Aria">
+                <div class="holo-card-top">
+                  <span class="holo-card-index">05 / 05</span>
+                  <span class="holo-card-badge" data-i18n="construyendo.c5Badge">Territorio</span>
+                </div>
+
+                <div class="holo-visual" aria-hidden="true">
+                  <svg class="holo-svg" viewBox="0 0 180 156" fill="none">
+                    <!-- Brújula científica -->
+                    <circle class="stroke-main" cx="56" cy="56" r="24" />
+                    <circle class="stroke-accent" cx="56" cy="56" r="19" stroke-dasharray="3 4" />
+                    <g class="anim-compass">
+                      <polygon class="stroke-main" points="56,39 61,56 56,73 51,56" />
+                      <circle class="fill-oro" cx="56" cy="56" r="2.6" />
+                    </g>
+                    <!-- Árboles y cielo estrellado -->
+                    <path class="stroke-verde" d="M104 66L112 46L120 66H104Z" />
+                    <path class="stroke-verde" d="M118 68L125 52L132 68H118Z" />
+                    <path class="fill-oro anim-twinkle" d="M144 36L145.6 40.4L150 42L145.6 43.6L144 48L142.4 43.6L138 42L142.4 40.4L144 36Z" />
+                    <!-- Montañas andinas y sendero -->
+                    <path class="stroke-main" d="M40 128L88 74L118 106L132 90L156 128H40Z" />
+                    <path class="stroke-accent" d="M88 74L79 90L90 96L99 88" />
+                    <path class="stroke-verde" d="M84 128C86 118 96 116 99 109C102 103 111 102 114 96" stroke-dasharray="4 4" />
+                  </svg>
+                </div>
+
+                <div class="holo-copy">
+                  <h3 class="holo-card-title">
+                    <span class="holo-bullet holo-bullet--verde" aria-hidden="true"></span>
+                    <span data-i18n="construyendo.c5Title">Turismo científico y de naturaleza</span>
+                  </h3>
+                  <p class="holo-card-desc" data-i18n="construyendo.c5Desc">
+                    Oportunidad para conectar conocimiento, conservación, experiencias educativas y
+                    economía local.
+                  </p>
+                </div>
+
+                <div class="holo-card-foot">
+                  <div class="holo-mini-tags">
+                    <span class="holo-mini-tag" data-i18n="construyendo.c5Tag1">Conservación</span>
+                    <span class="holo-mini-tag" data-i18n="construyendo.c5Tag2">Experiencias</span>
+                    <span class="holo-mini-tag" data-i18n="construyendo.c5Tag3">Economía local</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <button
+              type="button"
+              class="siex-glass-icon carousel-arrow carousel-arrow--next"
+              id="carousel-next"
+              aria-label="Siguiente componente"
+              data-i18n-aria-label="construyendo.nextAria"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Barra de progreso, contador y control de recorrido automático -->
+          <div class="carousel-controls-bar">
+            <div class="carousel-progress-wrap" role="tablist" aria-label="Progreso de componentes" data-i18n-aria-label="construyendo.progressAria">
+              <button type="button" class="carousel-dot" role="tab" aria-selected="true" aria-label="Ir a Observatorio astrofísico" data-i18n-aria-label="construyendo.c1DotAria"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Ir a Planetario híbrido" data-i18n-aria-label="construyendo.c2DotAria"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Ir a Laboratorios de investigación" data-i18n-aria-label="construyendo.c3DotAria"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Ir a Educación y formación tecnológica" data-i18n-aria-label="construyendo.c4DotAria"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Ir a Turismo científico y de naturaleza" data-i18n-aria-label="construyendo.c5DotAria"></button>
+            </div>
+
+            <span class="carousel-status" id="carousel-status" aria-live="polite">01 / 05</span>
+
+            <button
+              type="button"
+              class="siex-glass-icon carousel-autoplay-btn"
+              id="carousel-autoplay"
+              aria-pressed="false"
+              aria-label="Pausar recorrido automático"
+              title="Pausar / Reanudar recorrido"
+              data-i18n-title="construyendo.autoplayTitle"
+            >
+              <svg id="carousel-icon-pause" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="5.5" y="4.5" width="3.2" height="11" rx="1" fill="currentColor" />
+                <rect x="11.3" y="4.5" width="3.2" height="11" rx="1" fill="currentColor" />
+              </svg>
+              <svg id="carousel-icon-play" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+                <path d="M6.5 4.8L15.5 10L6.5 15.2V4.8Z" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Recuadro de cierre integrador -->
+          <article class="siex-glass-card construyendo-closing" aria-label="Visión integrada de los componentes de SIE-X" data-i18n-aria-label="construyendo.closingAria">
+            <p class="construyendo-closing-text" data-i18n-html="construyendo.closingHtml">
+              Estos componentes no son proyectos aislados. Forman parte de una misma visión:
+              <strong>generar conocimiento, fortalecer capacidades</strong> y convertir el potencial
+              del territorio en oportunidades de desarrollo.
+            </p>
+            <div class="construyendo-closing-brand">
+              <img
+                class="siex-logo-png siex-logo-png--card"
+                src="assets/img/logo-siex.png"
+                alt=""
+                aria-hidden="true"
+              >
+              <span class="construyendo-closing-tag" data-i18n="construyendo.closingTag">Visión integral SIE-X</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 4: EL TERRITORIO COMO PROTAGONISTA ("De Macaravita para el mundo.")
+           ================================================================== -->
+      <section class="territorio-section" id="territorio" aria-labelledby="territorio-titulo">
+        <div class="portal-container">
+          <header class="territorio-header">
+            <div class="territorio-header-main">
+              <p class="territorio-eyebrow">
+                <span class="inicio-dot" aria-hidden="true"></span>
+                <span data-i18n="territorio.eyebrow">El territorio como protagonista</span>
+              </p>
+              <h2 class="territorio-title" id="territorio-titulo" data-i18n="territorio.title">
+                De Macaravita para el mundo.
+              </h2>
+            </div>
+
+            <div class="territorio-scale-pill" aria-label="Escala territorial de proyección" data-i18n-aria-label="territorio.scaleAria">
+              <span>Macaravita</span>
+              <span class="territorio-scale-sep" aria-hidden="true">→</span>
+              <span>García Rovira</span>
+              <span class="territorio-scale-sep" aria-hidden="true">→</span>
+              <span>Santander</span>
+              <span class="territorio-scale-sep" aria-hidden="true">→</span>
+              <span>Colombia</span>
+              <span class="territorio-scale-sep" aria-hidden="true">→</span>
+              <span data-i18n="territorio.scaleWorld">Mundo</span>
+            </div>
+          </header>
+
+          <!-- Galería Liquid Glass con 4 fotografías reales del cielo de Macaravita -->
+          <div class="sky-gallery" aria-label="Fotografías reales del cielo de Macaravita" data-i18n-aria-label="territorio.galleryAria">
+            <button
+              type="button"
+              class="sky-frame sky-frame--hero"
+              data-gallery-group="cielo"
+              data-sky-src="assets/img/cielo-macaravita-via-lactea.jpg"
+              data-sky-alt="Vía Láctea y cielo profundo sobre Macaravita, Santander"
+              data-sky-caption="Vía Láctea y cielo profundo en Macaravita"
+              data-i18n-sky-alt="territorio.photo1Alt"
+              data-i18n-sky-caption="territorio.photo1Caption"
+              aria-label="Ampliar fotografía: Vía Láctea y cielo profundo en Macaravita"
+              data-i18n-aria-label="territorio.photo1Aria"
+            >
+              <img
+                src="assets/img/cielo-macaravita-via-lactea.jpg"
+                alt="Vía Láctea y cielo profundo sobre Macaravita, Santander"
+                data-i18n-alt="territorio.photo1Alt"
+                loading="lazy"
+              >
+              <span class="sky-frame-caption">
+                <span data-i18n="territorio.photo1Caption">Vía Láctea y cielo profundo en Macaravita</span>
+                <span class="sky-frame-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12.5 3.5H16.5V7.5M7.5 16.5H3.5V12.5M16.5 3.5L11.5 8.5M3.5 16.5L8.5 11.5" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="sky-frame sky-frame--top"
+              data-gallery-group="cielo"
+              data-sky-src="assets/img/cielo-macaravita-galaxia.jpg"
+              data-sky-alt="Núcleo galáctico sobre la silueta andina de Macaravita"
+              data-sky-caption="Horizonte nocturno y núcleo galáctico"
+              data-i18n-sky-alt="territorio.photo2Alt"
+              data-i18n-sky-caption="territorio.photo2Caption"
+              aria-label="Ampliar fotografía: Horizonte nocturno y núcleo galáctico"
+              data-i18n-aria-label="territorio.photo2Aria"
+            >
+              <img
+                src="assets/img/cielo-macaravita-galaxia.jpg"
+                alt="Núcleo galáctico sobre la silueta andina de Macaravita"
+                data-i18n-alt="territorio.photo2Alt"
+                loading="lazy"
+              >
+              <span class="sky-frame-caption">
+                <span data-i18n="territorio.photo2Caption">Horizonte nocturno y núcleo galáctico</span>
+                <span class="sky-frame-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12.5 3.5H16.5V7.5M7.5 16.5H3.5V12.5M16.5 3.5L11.5 8.5M3.5 16.5L8.5 11.5" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="sky-frame sky-frame--sub"
+              data-gallery-group="cielo"
+              data-sky-src="assets/img/cielo-macaravita-estrellado.jpg"
+              data-sky-alt="Observación del cielo estrellado andino en Macaravita"
+              data-sky-caption="Cielo andino estrellado"
+              data-i18n-sky-alt="territorio.photo3Alt"
+              data-i18n-sky-caption="territorio.photo3Caption"
+              aria-label="Ampliar fotografía: Cielo andino estrellado"
+              data-i18n-aria-label="territorio.photo3Aria"
+            >
+              <img
+                src="assets/img/cielo-macaravita-estrellado.jpg"
+                alt="Observación del cielo estrellado andino en Macaravita"
+                data-i18n-alt="territorio.photo3Alt"
+                loading="lazy"
+              >
+              <span class="sky-frame-caption">
+                <span data-i18n="territorio.photo3Caption">Cielo andino estrellado</span>
+                <span class="sky-frame-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12.5 3.5H16.5V7.5M7.5 16.5H3.5V12.5M16.5 3.5L11.5 8.5M3.5 16.5L8.5 11.5" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="sky-frame sky-frame--sub-wide"
+              data-gallery-group="cielo"
+              data-sky-src="assets/img/cielo-macaravita-luna.jpg"
+              data-sky-alt="Salida de la Luna sobre las montañas de Macaravita al atardecer"
+              data-sky-caption="Luna sobre las montañas"
+              data-i18n-sky-alt="territorio.photo4Alt"
+              data-i18n-sky-caption="territorio.photo4Caption"
+              aria-label="Ampliar fotografía: Luna sobre las montañas"
+              data-i18n-aria-label="territorio.photo4Aria"
+            >
+              <img
+                src="assets/img/cielo-macaravita-luna.jpg"
+                alt="Salida de la Luna sobre las montañas de Macaravita al atardecer"
+                data-i18n-alt="territorio.photo4Alt"
+                loading="lazy"
+              >
+              <span class="sky-frame-caption">
+                <span data-i18n="territorio.photo4Caption">Luna sobre las montañas</span>
+                <span class="sky-frame-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12.5 3.5H16.5V7.5M7.5 16.5H3.5V12.5M16.5 3.5L11.5 8.5M3.5 16.5L8.5 11.5" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- 5 Escalas de proyección territorial (Macaravita -> Comunidad internacional) -->
+          <div class="escalas-grid" role="list" aria-label="Escalas de proyección de SIE-X" data-i18n-aria-label="territorio.escalasAria">
+            <!-- 01 · Macaravita -->
+            <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive escala-card" role="listitem">
+              <div>
+                <div class="escala-card-top">
+                  <span class="escala-badge escala-badge--verde" data-i18n="territorio.e1Badge">01 · Origen</span>
+                  <span class="siex-glass-tile siex-glass-tile--verde" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21S6 14.8 6 10a6 6 0 1 1 12 0c0 4.8-6 11-6 11Z" />
+                      <circle cx="12" cy="10" r="2.2" />
+                    </svg>
+                  </span>
+                </div>
+                <h3 class="escala-title">Macaravita</h3>
+                <p class="escala-text" data-i18n="territorio.e1Text">
+                  Consolidar las bases científicas, educativas, institucionales y comunitarias del
+                  modelo.
+                </p>
+              </div>
+              <div class="escala-bar escala-bar--verde" aria-hidden="true"></div>
+            </article>
+
+            <!-- 02 · García Rovira -->
+            <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive escala-card" role="listitem">
+              <div>
+                <div class="escala-card-top">
+                  <span class="escala-badge escala-badge--verde" data-i18n="territorio.e2Badge">02 · Provincia</span>
+                  <span class="siex-glass-tile siex-glass-tile--verde" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="6" cy="12" r="2.5" />
+                      <circle cx="18" cy="6" r="2.5" />
+                      <circle cx="18" cy="18" r="2.5" />
+                      <path d="M8.3 10.9L15.7 7.1M8.3 13.1L15.7 16.9" />
+                    </svg>
+                  </span>
+                </div>
+                <h3 class="escala-title">García Rovira</h3>
+                <p class="escala-text" data-i18n="territorio.e2Text">
+                  Compartir capacidades, generar conexiones y ampliar oportunidades a otros
+                  municipios.
+                </p>
+              </div>
+              <div class="escala-bar escala-bar--verde" aria-hidden="true"></div>
+            </article>
+
+            <!-- 03 · Santander -->
+            <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive escala-card" role="listitem">
+              <div>
+                <div class="escala-card-top">
+                  <span class="escala-badge" data-i18n="territorio.e3Badge">03 · Región</span>
+                  <span class="siex-glass-tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 20H21M5 20V9L12 4L19 9V20" />
+                      <path d="M9.5 20V13.5H14.5V20" />
+                    </svg>
+                  </span>
+                </div>
+                <h3 class="escala-title">Santander</h3>
+                <p class="escala-text" data-i18n="territorio.e3Text">
+                  Integrar universidades, empresas, instituciones y actores del desarrollo regional.
+                </p>
+              </div>
+              <div class="escala-bar" aria-hidden="true"></div>
+            </article>
+
+            <!-- 04 · Colombia -->
+            <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive escala-card escala-card--wide" role="listitem">
+              <div>
+                <div class="escala-card-top">
+                  <span class="escala-badge" data-i18n="territorio.e4Badge">04 · País</span>
+                  <span class="siex-glass-tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M12 6.5L13.8 10.5L18 11.2L14.8 14L15.6 18.2L12 16.1L8.4 18.2L9.2 14L6 11.2L10.2 10.5L12 6.5Z" />
+                    </svg>
+                  </span>
+                </div>
+                <h3 class="escala-title">Colombia</h3>
+                <p class="escala-text" data-i18n="territorio.e4Text">
+                  Posicionar una experiencia de desarrollo territorial desde la ciencia y el
+                  conocimiento.
+                </p>
+              </div>
+              <div class="escala-bar" aria-hidden="true"></div>
+            </article>
+
+            <!-- 05 · Comunidad internacional (Tarjeta destacada Noche Macaravita Liquid Glass) -->
+            <article class="siex-glass-card escala-card escala-card--wide escala-card--global" role="listitem">
+              <div>
+                <div class="escala-card-top">
+                  <span class="escala-num-oro" aria-hidden="true">05</span>
+                  <img
+                    class="siex-logo-png siex-logo-png--card"
+                    src="assets/img/logo-siex.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                </div>
+                <h3 class="escala-title" data-i18n="territorio.e5Title">Comunidad internacional</h3>
+                <p class="escala-text" data-i18n="territorio.e5Text">
+                  Construir relaciones de cooperación, investigación, intercambio y proyección
+                  global.
+                </p>
+              </div>
+              <div class="escala-global-foot">
+                <span class="escala-global-label" data-i18n="territorio.e5Foot">Cooperación · Investigación · Proyección global</span>
+                <span class="inicio-dot" aria-hidden="true"></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 5: EL MODELO SIE-X ("Desde adentro hacia afuera")
+           ================================================================== -->
+      <section class="modelo-section" id="modelo-siex" aria-labelledby="modelo-titulo">
+        <div class="portal-container">
+          <!-- Encabezado + Diagrama concéntrico "desde adentro hacia afuera" -->
+          <div class="modelo-top-grid">
+            <div>
+              <p class="siex-glass-pill modelo-eyebrow">
+                <span class="inicio-dot" aria-hidden="true"></span>
+                <span data-i18n="modelo.eyebrow">El modelo SIE-X</span>
+              </p>
+              <h2 class="modelo-title" id="modelo-titulo" data-i18n="modelo.title">
+                Un modelo de desarrollo desde adentro hacia afuera
+              </h2>
+              <p class="modelo-lead" data-i18n="modelo.lead">
+                SIE-X propone una forma de desarrollo territorial que parte de las capacidades
+                locales y las conecta progresivamente con oportunidades regionales, nacionales e
+                internacionales.
+              </p>
+            </div>
+
+            <aside class="siex-glass-card modelo-diagram-card" aria-label="Esquema concéntrico de desarrollo desde adentro hacia afuera" data-i18n-aria-label="modelo.diagramAria">
+              <div class="modelo-orbit-box" aria-hidden="true">
+                <svg class="modelo-orbit-svg" viewBox="0 0 340 210" fill="none">
+                  <!-- Órbitas expansivas desde el núcleo local hacia lo internacional -->
+                  <ellipse cx="170" cy="105" rx="154" ry="86" stroke="rgba(234,241,251,0.22)" stroke-width="1.2" stroke-dasharray="4 5" />
+                  <ellipse cx="170" cy="105" rx="122" ry="67" stroke="rgba(7,84,188,0.62)" stroke-width="1.5" />
+                  <ellipse cx="170" cy="105" rx="90" ry="49" stroke="rgba(7,84,188,0.88)" stroke-width="1.7" />
+                  <ellipse cx="170" cy="105" rx="58" ry="32" stroke="rgba(0,147,69,0.88)" stroke-width="2" />
+                  <!-- Nodos orbitales progresivos -->
+                  <circle cx="112" cy="105" r="4" fill="#009345" />
+                  <circle cx="248" cy="79" r="4" fill="#0754BC" />
+                  <circle cx="80" cy="64" r="3.5" fill="#EAF1FB" />
+                  <circle cx="302" cy="144" r="4.5" fill="#F2B632" />
+                </svg>
+                <div class="modelo-orbit-center">
+                  <img
+                    class="siex-logo-png"
+                    src="assets/img/logo-siex.png"
+                    alt=""
+                  >
+                </div>
+              </div>
+
+              <div class="modelo-orbit-legend">
+                <span class="modelo-orbit-tag modelo-orbit-tag--core" data-i18n="modelo.orbit1">Local</span>
+                <span class="modelo-orbit-tag" data-i18n="modelo.orbit2">Regional</span>
+                <span class="modelo-orbit-tag" data-i18n="modelo.orbit3">Nacional</span>
+                <span class="modelo-orbit-tag" data-i18n="modelo.orbit4">Internacional</span>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Arquitectura dual Liquid Glass: Cinco principios + Dimensiones del modelo -->
+          <div class="modelo-dual-grid">
+            <!-- Panel izquierdo: Cinco principios -->
+            <article class="siex-glass-card modelo-panel" aria-labelledby="principios-titulo">
+              <div class="modelo-panel-head">
+                <div>
+                  <p class="modelo-panel-kicker" data-i18n="modelo.pKicker">Fundamentos</p>
+                  <h3 class="modelo-panel-title" id="principios-titulo" data-i18n="modelo.pTitle">Cinco principios</h3>
+                </div>
+                <span class="modelo-panel-count" aria-hidden="true">05</span>
+              </div>
+
+              <ol class="principios-list">
+                <li class="principio-item">
+                  <span class="principio-num principio-num--verde" aria-hidden="true">01</span>
+                  <div>
+                    <h4 class="principio-name" data-i18n="modelo.p1Name">Identidad territorial</h4>
+                    <p class="principio-desc" data-i18n="modelo.p1Desc">
+                      Reconocer el valor de lo que somos y tenemos.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="principio-item">
+                  <span class="principio-num" aria-hidden="true">02</span>
+                  <div>
+                    <h4 class="principio-name" data-i18n="modelo.p2Name">Generación de conocimiento</h4>
+                    <p class="principio-desc" data-i18n="modelo.p2Desc">
+                      Convertir la ciencia y la investigación en herramientas de transformación.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="principio-item">
+                  <span class="principio-num" aria-hidden="true">03</span>
+                  <div>
+                    <h4 class="principio-name" data-i18n="modelo.p3Name">Desarrollo de capacidades</h4>
+                    <p class="principio-desc" data-i18n="modelo.p3Desc">
+                      Formar personas capaces de crear, innovar y liderar.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="principio-item">
+                  <span class="principio-num" aria-hidden="true">04</span>
+                  <div>
+                    <h4 class="principio-name" data-i18n="modelo.p4Name">Articulación de actores</h4>
+                    <p class="principio-desc" data-i18n="modelo.p4Desc">
+                      Conectar comunidad, academia, sector público y sector privado.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="principio-item">
+                  <span class="principio-num principio-num--verde" aria-hidden="true">05</span>
+                  <div>
+                    <h4 class="principio-name" data-i18n="modelo.p5Name">Sostenibilidad y expansión</h4>
+                    <p class="principio-desc" data-i18n="modelo.p5Desc">
+                      Generar oportunidades que puedan mantenerse, crecer y replicarse.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </article>
+
+            <!-- Panel derecho: Dimensiones del modelo -->
+            <article class="siex-glass-card modelo-panel" aria-labelledby="dimensiones-titulo">
+              <div class="modelo-panel-head">
+                <div>
+                  <p class="modelo-panel-kicker" data-i18n="modelo.dKicker">Alcance operativo</p>
+                  <h3 class="modelo-panel-title" id="dimensiones-titulo" data-i18n="modelo.dTitle">Dimensiones del modelo</h3>
+                </div>
+                <img
+                  class="siex-logo-png siex-logo-png--card"
+                  src="assets/img/logo-siex.png"
+                  alt=""
+                  aria-hidden="true"
+                >
+              </div>
+
+              <div class="dimensiones-table-wrap">
+                <table class="dimensiones-table">
+                  <caption class="sr-only" data-i18n="modelo.tableCaption">Dimensiones del modelo SIE-X y qué desarrolla cada una</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="modelo.th1">Dimensión</th>
+                      <th scope="col" data-i18n="modelo.th2">Qué desarrolla</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="dim-cell-label">
+                          <span class="dim-dot" aria-hidden="true"></span>
+                          <span data-i18n="modelo.d1Name">Científica</span>
+                        </span>
+                      </td>
+                      <td data-i18n="modelo.d1Desc">Investigación, astronomía y observación.</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="dim-cell-label">
+                          <span class="dim-dot" aria-hidden="true"></span>
+                          <span data-i18n="modelo.d2Name">Educativa</span>
+                        </span>
+                      </td>
+                      <td data-i18n="modelo.d2Desc">Formación, vocaciones y talento.</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="dim-cell-label">
+                          <span class="dim-dot" aria-hidden="true"></span>
+                          <span data-i18n="modelo.d3Name">Tecnológica</span>
+                        </span>
+                      </td>
+                      <td data-i18n="modelo.d3Desc">Innovación, competencias y soluciones.</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="dim-cell-label">
+                          <span class="dim-dot dim-dot--verde" aria-hidden="true"></span>
+                          <span data-i18n="modelo.d4Name">Ambiental</span>
+                        </span>
+                      </td>
+                      <td data-i18n="modelo.d4Desc">Investigación, monitoreo y conservación.</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="dim-cell-label">
+                          <span class="dim-dot dim-dot--verde" aria-hidden="true"></span>
+                          <span data-i18n="modelo.d5Name">Económica y territorial</span>
+                        </span>
+                      </td>
+                      <td data-i18n="modelo.d5Desc">Turismo científico, oportunidades y articulación productiva.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 6: QUÉ ES SIE-X (Identidad, Visión, Misión y Filosofía)
+           ================================================================== -->
+      <section class="que-es-section" id="que-es-siex" aria-labelledby="que-es-titulo">
+        <div class="portal-container">
+          <header class="que-es-header">
+            <p class="que-es-eyebrow">
+              <span class="inicio-dot" aria-hidden="true"></span>
+              <span data-i18n="quees.eyebrow">Qué es SIE-X · Fundación Edbertho Leal Quirós</span>
+            </p>
+            <h2 class="que-es-title" id="que-es-titulo" data-i18n="quees.title">
+              SIE-X: ciencia y conocimiento al servicio del desarrollo territorial
+            </h2>
+          </header>
+
+          <!-- Bloque editorial institucional (4 párrafos exactos en 2 recuadros Liquid Glass) -->
+          <div class="que-es-story-grid">
+            <article class="siex-glass-card siex-glass-card--light que-es-story-card">
+              <p class="que-es-subkicker" data-i18n="quees.kicker1">Iniciativa y propósito</p>
+              <p class="que-es-paragraph que-es-paragraph--lead" data-i18n="quees.p1">
+                SIE-X es una iniciativa de desarrollo territorial impulsada por la Fundación
+                Edbertho Leal Quirós, que nace en Macaravita, provincia de García Rovira,
+                Santander, Colombia.
+              </p>
+              <p class="que-es-paragraph" data-i18n="quees.p2">
+                Su propósito es desarrollar un modelo que articule ciencia, investigación,
+                educación, innovación, tecnología, conservación ambiental y turismo científico,
+                para convertir las capacidades y recursos de un territorio en oportunidades de
+                desarrollo humano, social y económico.
+              </p>
+            </article>
+
+            <article class="siex-glass-card siex-glass-card--light que-es-story-card">
+              <p class="que-es-subkicker que-es-subkicker--azul" data-i18n="quees.kicker2">Más allá de la infraestructura</p>
+              <p class="que-es-callout" data-i18n="quees.p3">
+                SIE-X parte de una convicción: las regiones no necesitan únicamente infraestructura;
+                necesitan desarrollar capacidades para aprovecharla, gestionarla y convertirla en
+                oportunidades sostenibles.
+              </p>
+              <p class="que-es-paragraph" data-i18n="quees.p4">
+                Por eso, la propuesta trasciende la construcción de un observatorio astrofísico. Este
+                es uno de los componentes fundamentales del proyecto, pero su alcance está en la
+                articulación de un ecosistema territorial que conecte infraestructura científica,
+                formación de talento, investigación, participación comunitaria y nuevas actividades
+                económicas.
+              </p>
+            </article>
+          </div>
+
+          <!-- Visión y Misión -->
+          <div class="vision-mision-grid">
+            <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive vm-card" aria-labelledby="vision-titulo">
+              <div>
+                <div class="vm-head">
+                  <span class="siex-glass-tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.5 12S6.2 5.5 12 5.5S21.5 12 21.5 12S17.8 18.5 12 18.5S2.5 12 2.5 12Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="vm-kicker" data-i18n="quees.visionKicker">Horizonte estratégico</p>
+                    <h3 class="vm-title" id="vision-titulo" data-i18n="quees.visionTitle">Visión</h3>
+                  </div>
+                </div>
+              </div>
+              <p class="vm-text" data-i18n="quees.visionText">
+                Consolidar en Macaravita un modelo de desarrollo territorial basado en el
+                conocimiento, la ciencia, la innovación y la participación comunitaria, con
+                capacidad de generar oportunidades para García Rovira, proyectarse hacia Santander y
+                Colombia y establecer relaciones de cooperación internacional.
+              </p>
+              <div class="vm-bar" aria-hidden="true"></div>
+            </article>
+
+            <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive vm-card" aria-labelledby="mision-titulo">
+              <div>
+                <div class="vm-head">
+                  <span class="siex-glass-tile siex-glass-tile--verde" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="vm-kicker" data-i18n="quees.misionKicker">Propósito operativo</p>
+                    <h3 class="vm-title" id="mision-titulo" data-i18n="quees.misionTitle">Misión</h3>
+                  </div>
+                </div>
+              </div>
+              <p class="vm-text" data-i18n="quees.misionText">
+                Articular capacidades humanas, científicas, académicas, institucionales y
+                comunitarias para desarrollar proyectos de investigación, educación, innovación,
+                conservación y turismo científico que contribuyan a transformar las condiciones y
+                oportunidades de los territorios.
+              </p>
+              <div class="vm-bar vm-bar--verde" aria-hidden="true"></div>
+            </article>
+          </div>
+
+          <!-- Filosofía: Del yo al somos. (Tarjeta insignia en Noche Macaravita Liquid Glass) -->
+          <article class="siex-glass-card filosofia-card" aria-labelledby="filosofia-titulo">
+            <div>
+              <p class="filosofia-kicker">
+                <span class="inicio-dot" aria-hidden="true"></span>
+                <span data-i18n="quees.filoKicker">Filosofía institucional</span>
+              </p>
+              <h3 class="filosofia-heading" id="filosofia-titulo" data-i18n-html="quees.filoTitleHtml">
+                Filosofía: <span class="filosofia-heading-accent">Del yo al somos.</span>
+              </h3>
+              <p class="filosofia-text" data-i18n="quees.filoText">
+                Creemos que el desarrollo territorial no puede depender exclusivamente de una
+                persona, una institución o una inversión. Requiere una comunidad que reconozca su
+                potencial, construya confianza, desarrolle capacidades y participe activamente en su
+                transformación. Entendemos las alianzas como relaciones de colaboración entre
+                actores que aportan capacidades, conocimientos y oportunidades.
+              </p>
+            </div>
+
+            <div class="filosofia-aside">
+              <div class="filosofia-brand">
+                <img
+                  class="siex-logo-png siex-logo-png--card"
+                  src="assets/img/logo-siex.png"
+                  alt=""
+                  aria-hidden="true"
+                >
+                <div class="filosofia-brand-text">
+                  <span class="filosofia-brand-name">SIE-X</span>
+                  <span class="filosofia-brand-org">Fundación Edbertho Leal Quirós</span>
+                </div>
+              </div>
+
+              <div class="filosofia-pillars" aria-label="Principios de la filosofía Del yo al somos" data-i18n-aria-label="quees.filoPillarsAria">
+                <span class="filosofia-pill">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="quees.filoP1">Reconocer potencial</span>
+                </span>
+                <span class="filosofia-pill">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="quees.filoP2">Construir confianza</span>
+                </span>
+                <span class="filosofia-pill">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="quees.filoP3">Desarrollar capacidades</span>
+                </span>
+                <span class="filosofia-pill">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="quees.filoP4">Participación y alianzas</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 7: COMUNIDAD ("SIE-X también es tuyo. Construyámoslo juntos.")
+           ================================================================== -->
+      <section class="comunidad-section" id="comunidad" aria-labelledby="comunidad-titulo">
+        <div class="portal-container">
+          <!-- Cabecera editorial + Collage de fotos reales de la comunidad -->
+          <div class="comunidad-top-grid">
+            <div>
+              <p class="siex-glass-pill comunidad-eyebrow">
+                <span class="inicio-dot" aria-hidden="true"></span>
+                <span data-i18n="comunidad.eyebrow">Comunidad · Construcción colectiva</span>
+              </p>
+              <h2 class="comunidad-title" id="comunidad-titulo" data-i18n="comunidad.title">
+                SIE-X también es tuyo. Construyámoslo juntos.
+              </h2>
+
+              <div class="comunidad-story">
+                <p class="comunidad-lead" data-i18n="comunidad.lead">
+                  El futuro de Macaravita y de nuestra región no es una tarea exclusiva de las
+                  instituciones, los científicos o los líderes del proyecto. Es una construcción
+                  colectiva.
+                </p>
+                <p class="comunidad-text" data-i18n="comunidad.p1">
+                  Queremos que los habitantes de Macaravita, las familias, los jóvenes, los
+                  campesinos, los emprendedores y todas las personas que sienten un vínculo con este
+                  territorio encuentren en SIE-X un espacio para informarse, participar, proponer y
+                  contribuir.
+                </p>
+                <p class="comunidad-text" data-i18n="comunidad.p2">
+                  Queremos escuchar a la comunidad, compartir los avances, conocer sus iniciativas y
+                  construir relaciones que permitan que el desarrollo del proyecto se conecte con
+                  las necesidades y aspiraciones reales del territorio.
+                </p>
+              </div>
+            </div>
+
+            <!-- Collage fotográfico en Liquid Glass (ampliable al hacer clic) -->
+            <div class="comunidad-collage" aria-label="Fotografías de la comunidad de Macaravita" data-i18n-aria-label="comunidad.collageAria">
+              <button
+                type="button"
+                class="community-photo-btn community-photo-btn--main"
+                data-gallery-group="comunidad"
+                data-sky-src="assets/img/comunidad-familias-macaravita.jpg"
+                data-sky-alt="Familias, niños y habitantes de Macaravita reunidos en el territorio"
+                data-sky-caption="Familias y comunidad de Macaravita"
+                data-i18n-sky-alt="comunidad.photo1Alt"
+                data-i18n-sky-caption="comunidad.photo1Caption"
+                aria-label="Ampliar fotografía: Familias y comunidad de Macaravita"
+                data-i18n-aria-label="comunidad.photo1Aria"
+              >
+                <img
+                  src="assets/img/comunidad-familias-macaravita.jpg"
+                  alt="Familias, niños y habitantes de Macaravita reunidos en el territorio"
+                  data-i18n-alt="comunidad.photo1Alt"
+                  loading="lazy"
+                >
+                <span class="community-photo-caption">
+                  <span data-i18n="comunidad.photo1Caption">Familias y comunidad de Macaravita</span>
+                  <span class="sky-frame-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M12.5 3.5H16.5V7.5M7.5 16.5H3.5V12.5M16.5 3.5L11.5 8.5M3.5 16.5L8.5 11.5" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="community-photo-btn community-photo-btn--sub"
+                data-gallery-group="comunidad"
+                data-sky-src="assets/img/comunidad-recorrido-territorio.jpg"
+                data-sky-alt="Habitantes y líderes locales recorriendo las montañas de Macaravita"
+                data-sky-caption="Recorrido por el territorio"
+                data-i18n-sky-alt="comunidad.photo2Alt"
+                data-i18n-sky-caption="comunidad.photo2Caption"
+                aria-label="Ampliar fotografía: Recorrido por el territorio"
+                data-i18n-aria-label="comunidad.photo2Aria"
+              >
+                <img
+                  src="assets/img/comunidad-recorrido-territorio.jpg"
+                  alt="Habitantes y líderes locales recorriendo las montañas de Macaravita"
+                  data-i18n-alt="comunidad.photo2Alt"
+                  loading="lazy"
+                >
+                <span class="community-photo-caption">
+                  <span data-i18n="comunidad.photo2Caption">Recorrido por el territorio</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="community-photo-btn community-photo-btn--sub"
+                data-gallery-group="comunidad"
+                data-sky-src="assets/img/comunidad-encuentro-trabajo.jpg"
+                data-sky-alt="Encuentro de diálogo y planeación comunitaria sobre SIE-X en Macaravita"
+                data-sky-caption="Diálogo e iniciativas"
+                data-i18n-sky-alt="comunidad.photo3Alt"
+                data-i18n-sky-caption="comunidad.photo3Caption"
+                aria-label="Ampliar fotografía: Diálogo e iniciativas"
+                data-i18n-aria-label="comunidad.photo3Aria"
+              >
+                <img
+                  src="assets/img/comunidad-encuentro-trabajo.jpg"
+                  alt="Encuentro de diálogo y planeación comunitaria sobre SIE-X en Macaravita"
+                  data-i18n-alt="comunidad.photo3Alt"
+                  loading="lazy"
+                >
+                <span class="community-photo-caption">
+                  <span data-i18n="comunidad.photo3Caption">Diálogo e iniciativas</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ¿Qué encontrarás aquí? (6 tarjetas cristalinas exactas) -->
+          <div class="comunidad-encontraras">
+            <div class="comunidad-subhead">
+              <h3 class="comunidad-subhead-title" data-i18n="comunidad.findTitle">¿Qué encontrarás aquí?</h3>
+              <span class="comunidad-subhead-tag" data-i18n="comunidad.findTag">Participación · Información · Propuestas</span>
+            </div>
+
+            <div class="encontraras-grid" role="list">
+              <article class="siex-glass-card encontraras-item" role="listitem">
+                <span class="encontraras-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6H20V18H4V6Z" />
+                    <path d="M8 10H16M8 14H13" />
+                  </svg>
+                </span>
+                <p class="encontraras-text" data-i18n="comunidad.f1">Noticias y avances del proyecto.</p>
+              </article>
+
+              <article class="siex-glass-card encontraras-item" role="listitem">
+                <span class="encontraras-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
+                    <path d="M8 3.5V7M16 3.5V7M4 10H20" />
+                  </svg>
+                </span>
+                <p class="encontraras-text" data-i18n="comunidad.f2">Agenda de actividades y encuentros.</p>
+              </article>
+
+              <article class="siex-glass-card encontraras-item" role="listitem">
+                <span class="encontraras-icon encontraras-icon--verde" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 11V13L18 18V6L4 11Z" />
+                    <path d="M8 14.5L9.5 19" />
+                  </svg>
+                </span>
+                <p class="encontraras-text" data-i18n="comunidad.f3">Convocatorias para niños, jóvenes y adultos.</p>
+              </article>
+
+              <article class="siex-glass-card encontraras-item" role="listitem">
+                <span class="encontraras-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="8.5" r="3" />
+                    <path d="M4 18.5C4 15.8 6.2 14 9 14C11.8 14 14 15.8 14 18.5" />
+                    <circle cx="16.5" cy="9.5" r="2.2" />
+                    <path d="M15 14.5C17.2 14.7 19.5 16.2 20 18.5" />
+                  </svg>
+                </span>
+                <p class="encontraras-text" data-i18n="comunidad.f4">Historias de personas de la región.</p>
+              </article>
+
+              <article class="siex-glass-card encontraras-item" role="listitem">
+                <span class="encontraras-icon encontraras-icon--verde" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 19C5 11.5 10 6 19 5C18 14 12.5 19 5 19Z" />
+                    <path d="M5 19L13 11" />
+                  </svg>
+                </span>
+                <p class="encontraras-text" data-i18n="comunidad.f5">Iniciativas comunitarias y oportunidades de formación.</p>
+              </article>
+
+              <article class="siex-glass-card encontraras-item" role="listitem">
+                <span class="encontraras-icon encontraras-icon--verde" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3.5A6 6 0 0 0 8.5 14.4V17H15.5V14.4A6 6 0 0 0 12 3.5Z" />
+                    <path d="M9.5 20H14.5" />
+                  </svg>
+                </span>
+                <p class="encontraras-text" data-i18n="comunidad.f6">Espacios para presentar propuestas.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Doble bloque inferior: Proponer + Espacio Jóvenes SIE-X -->
+          <div class="comunidad-bottom-grid">
+            <!-- Una comunidad que también puede proponer -->
+            <article class="siex-glass-card proponer-card" aria-labelledby="proponer-titulo">
+              <div>
+                <div class="proponer-head">
+                  <p class="proponer-kicker">
+                    <span class="inicio-dot" aria-hidden="true"></span>
+                    <span data-i18n="comunidad.proposeKicker">Participación activa</span>
+                  </p>
+                  <img
+                    class="siex-logo-png siex-logo-png--card"
+                    src="assets/img/logo-siex.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                </div>
+
+                <h3 class="proponer-title" id="proponer-titulo" data-i18n="comunidad.proposeTitle">
+                  Una comunidad que también puede proponer
+                </h3>
+
+                <p class="proponer-questions" data-i18n-html="comunidad.proposeHtml">
+                  ¿Tienes una iniciativa para mejorar tu vereda? ¿Conoces una necesidad de tu
+                  comunidad que podría convertirse en un proyecto? ¿Tienes una habilidad o
+                  conocimiento que quieras compartir? <strong>SIE-X quiere escucharte.</strong>
+                </p>
+              </div>
+
+              <div class="proponer-cta-row">
+                <div class="siex-glass-shell">
+                  <a
+                    class="siex-glass-btn siex-glass-btn--cta"
+                    href="#contacto"
+                    data-open-form="iniciativa"
+                  >
+                    <span data-i18n="comunidad.proposeCta">Comparte tu iniciativa</span>
+                    <svg class="entry-btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Espacio Jóvenes SIE-X (con fotografía real de jóvenes y niños) -->
+            <article class="siex-glass-card jovenes-card" aria-labelledby="jovenes-titulo">
+              <button
+                type="button"
+                class="jovenes-media-btn"
+                data-gallery-group="comunidad"
+                data-sky-src="assets/img/comunidad-jovenes-estudiantes.jpg"
+                data-sky-alt="Niños y jóvenes estudiantes de Macaravita saludando en comunidad"
+                data-sky-caption="Espacio Jóvenes SIE-X · Estudiantes de Macaravita"
+                data-i18n-sky-alt="comunidad.youthPhotoAlt"
+                data-i18n-sky-caption="comunidad.youthPhotoCaption"
+                aria-label="Ampliar fotografía: Estudiantes de Macaravita"
+                data-i18n-aria-label="comunidad.youthPhotoAria"
+              >
+                <img
+                  src="assets/img/comunidad-jovenes-estudiantes.jpg"
+                  alt="Niños y jóvenes estudiantes de Macaravita saludando en comunidad"
+                  data-i18n-alt="comunidad.youthPhotoAlt"
+                  loading="lazy"
+                >
+                <span class="jovenes-media-badge">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="comunidad.youthBadge">Protagonistas del territorio</span>
+                </span>
+              </button>
+
+              <div class="jovenes-body">
+                <div>
+                  <h3 class="jovenes-title" id="jovenes-titulo" data-i18n="comunidad.youthTitle">Espacio Jóvenes SIE-X</h3>
+                  <p class="jovenes-text" data-i18n="comunidad.youthText">
+                    Los jóvenes son protagonistas de la transformación territorial. Queremos
+                    acercarlos a la ciencia, la astronomía, la tecnología, la investigación y nuevas
+                    oportunidades de formación. Aquí encontrarán información sobre semilleros,
+                    actividades, convocatorias y proyectos.
+                  </p>
+                </div>
+
+                <div class="jovenes-tags" aria-label="Áreas del Espacio Jóvenes SIE-X" data-i18n-aria-label="comunidad.youthTagsAria">
+                  <span class="jovenes-tag" data-i18n="comunidad.yt1">Semilleros</span>
+                  <span class="jovenes-tag" data-i18n="comunidad.yt2">Actividades</span>
+                  <span class="jovenes-tag" data-i18n="comunidad.yt3">Convocatorias</span>
+                  <span class="jovenes-tag" data-i18n="comunidad.yt4">Proyectos</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 8: CAUSAS SIE-X (Estructura lista bajo control institucional)
+           ================================================================== -->
+      <section class="causas-section" id="causas-siex" aria-labelledby="causas-titulo">
+        <div class="portal-container">
+          <!-- Cabecera y texto de apertura -->
+          <div class="causas-top-grid">
+            <div>
+              <p class="causas-eyebrow">
+                <span class="inicio-dot" aria-hidden="true"></span>
+                <span data-i18n="causas.eyebrow">Causas SIE-X</span>
+              </p>
+              <p class="causas-descriptor" data-i18n="causas.descriptor">Pequeñas causas. Grandes avances para el territorio.</p>
+              <h2 class="causas-title" id="causas-titulo" data-i18n="causas.title">
+                No necesitas cambiar el mundo tú solo. Puedes comenzar ayudando a cambiar una pequeña
+                parte.
+              </h2>
+            </div>
+
+            <article class="siex-glass-card siex-glass-card--light causas-intro-card">
+              <p class="causas-intro-text" data-i18n-html="causas.intro1Html">
+                <strong>Cada gran proyecto se construye con muchos aportes, decisiones y acciones.</strong>
+                En SIE-X creemos que las grandes transformaciones también pueden comenzar con
+                pequeñas contribuciones.
+              </p>
+              <p class="causas-intro-text" data-i18n="causas.intro2">
+                Por eso hemos creado este espacio para presentar necesidades e iniciativas concretas
+                que necesitan el respaldo de personas que creen en la ciencia, la educación, los
+                jóvenes y el desarrollo de nuestros territorios.
+              </p>
+              <p class="causas-intro-text" data-i18n="causas.intro3">
+                Aquí puedes conocer cada causa, saber qué buscamos conseguir, cuánto necesitamos y
+                qué resultado esperamos alcanzar. Tú eliges la causa que quieres apoyar. Nosotros nos
+                comprometemos a informarte sobre sus avances y resultados.
+              </p>
+            </article>
+          </div>
+
+          <!-- Ejemplo ilustrativo de ficha (NO publicar como campaña real — pagos deshabilitados) -->
+          <article class="siex-glass-card causa-demo-card" id="causa-demo-card" aria-labelledby="causa-demo-titulo">
+            <div class="causa-demo-banner">
+              <span class="causa-demo-badge">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" />
+                  <path d="M10 6V10.5M10 13.8H10.01" stroke-linecap="round" />
+                </svg>
+                <span data-i18n="causas.demoBadge">Ejemplo ilustrativo de ficha · No es una campaña real</span>
+              </span>
+              <span class="causa-demo-gate-status" id="causas-gate-status">
+                Pagos deshabilitados · Validación institucional pendiente
+              </span>
+            </div>
+
+            <div class="causa-demo-grid">
+              <div>
+                <h3 class="causa-demo-title" id="causa-demo-titulo" data-i18n="causas.demoTitle">
+                  Ayúdanos a acercar la astronomía a más niños
+                </h3>
+                <p class="causa-demo-detail" data-i18n-html="causas.demoDetail1Html">
+                  <strong>Propósito:</strong> facilitar que más niños y jóvenes de Macaravita tengan
+                  acceso a experiencias de observación astronómica, aprendizaje y divulgación
+                  científica.
+                </p>
+                <p class="causa-demo-detail" data-i18n-html="causas.demoDetail2Html">
+                  <strong>Uso previsto:</strong> materiales educativos, recursos didácticos y
+                  elementos necesarios para jornadas de formación y observación.
+                </p>
+                <p class="causa-demo-disclaimer" data-i18n="causas.demoDisclaimer">
+                  Meta de financiación ilustrativa: USD 500. Recaudado ilustrativo: USD 175. Avance
+                  ilustrativo: 35%. Estas cifras son ficticias y solo muestran cómo podría
+                  presentarse la información.
+                </p>
+              </div>
+
+              <div class="causa-progress-panel">
+                <div class="causa-progress-top">
+                  <span class="causa-pct-figure">35%</span>
+                  <span class="causa-pct-label" data-i18n="causas.demoPctLabel">Avance ilustrativo</span>
+                </div>
+
+                <div
+                  class="causa-meter-track"
+                  role="progressbar"
+                  aria-label="Avance ilustrativo de demostración"
+                  data-i18n-aria-label="causas.demoMeterAria"
+                  aria-valuenow="35"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <div class="causa-meter-fill"></div>
+                </div>
+
+                <div class="causa-amounts-grid">
+                  <div class="causa-amount-box">
+                    <span class="causa-amount-label" data-i18n="causas.demoGoalLabel">Meta ilustrativa</span>
+                    <span class="causa-amount-val">USD 500</span>
+                  </div>
+                  <div class="causa-amount-box">
+                    <span class="causa-amount-label" data-i18n="causas.demoRaisedLabel">Recaudado</span>
+                    <span class="causa-amount-val">USD 175</span>
+                  </div>
+                  <div class="causa-amount-box">
+                    <span class="causa-amount-label" data-i18n="causas.demoRemainingLabel">Pendiente</span>
+                    <span class="causa-amount-val">USD 325</span>
+                  </div>
+                </div>
+
+                <div class="causa-action-box" id="causa-demo-action-box">
+                  <button
+                    type="button"
+                    class="causa-locked-btn"
+                    id="causa-locked-payment-btn"
+                    disabled
+                  >
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <rect x="4" y="9" width="12" height="8" rx="2" />
+                      <path d="M7 9V6.5A3 3 0 0 1 13 6.5V9" />
+                    </svg>
+                    <span data-i18n="causas.demoLockedBtn">Aportes en línea aún no habilitados</span>
+                  </button>
+
+                  <a
+                    class="siex-glass-btn siex-glass-btn--primary siex-glass-btn--sm"
+                    href="#contacto"
+                    data-open-form="contacto"
+                  >
+                    <span data-i18n="causas.demoConsultBtn">Consultar o manifestar interés</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Posibles causas iniciales (6 recuadros Liquid Glass claros) -->
+          <div class="causas-list-block">
+            <div class="causas-subhead">
+              <h3 class="causas-subhead-title" data-i18n="causas.listTitle">Posibles causas iniciales</h3>
+              <span class="causas-subhead-pill" data-i18n="causas.listPill">En estructuración · Pendientes de validación</span>
+            </div>
+
+            <div class="causas-initial-grid" role="list">
+              <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive causa-seed-card" role="listitem">
+                <div class="causa-seed-top">
+                  <span class="siex-glass-tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 3H15M10 3V8.5L5.5 17.5A2 2 0 0 0 7.3 20.5H16.7A2 2 0 0 0 18.5 17.5L14 8.5V3" />
+                    </svg>
+                  </span>
+                  <span class="causa-seed-status" data-i18n="causas.seedStatus">En diseño</span>
+                </div>
+                <h4 class="causa-seed-title" data-i18n="causas.seed1">Equipemos nuestro semillero científico.</h4>
+                <div class="causa-seed-bar" aria-hidden="true"></div>
+              </article>
+
+              <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive causa-seed-card" role="listitem">
+                <div class="causa-seed-top">
+                  <span class="siex-glass-tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3.5" y="5" width="17" height="11" rx="2" />
+                      <path d="M8 20H16M12 16V20" />
+                    </svg>
+                  </span>
+                  <span class="causa-seed-status" data-i18n="causas.seedStatus">En diseño</span>
+                </div>
+                <h4 class="causa-seed-title" data-i18n="causas.seed2">Oportunidades digitales para jóvenes.</h4>
+                <div class="causa-seed-bar" aria-hidden="true"></div>
+              </article>
+
+              <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive causa-seed-card" role="listitem">
+                <div class="causa-seed-top">
+                  <span class="siex-glass-tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3.5L14.3 9.2L20.5 10L15.8 14L17.2 20L12 16.8L6.8 20L8.2 14L3.5 10L9.7 9.2L12 3.5Z" />
+                    </svg>
+                  </span>
+                  <span class="causa-seed-status" data-i18n="causas.seedStatus">En diseño</span>
+                </div>
+                <h4 class="causa-seed-title" data-i18n="causas.seed3">Una noche bajo las estrellas.</h4>
+                <div class="causa-seed-bar" aria-hidden="true"></div>
+              </article>
+
+              <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive causa-seed-card" role="listitem">
+                <div class="causa-seed-top">
+                  <span class="siex-glass-tile siex-glass-tile--verde" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3.5C12 3.5 6 10.5 6 14.5A6 6 0 0 0 18 14.5C18 10.5 12 3.5 12 3.5Z" />
+                    </svg>
+                  </span>
+                  <span class="causa-seed-status causa-seed-status--verde" data-i18n="causas.seedStatus">En diseño</span>
+                </div>
+                <h4 class="causa-seed-title" data-i18n="causas.seed4">Conozcamos y protejamos nuestras aguas.</h4>
+                <div class="causa-seed-bar causa-seed-bar--verde" aria-hidden="true"></div>
+              </article>
+
+              <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive causa-seed-card" role="listitem">
+                <div class="causa-seed-top">
+                  <span class="siex-glass-tile siex-glass-tile--verde" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20V10" />
+                      <path d="M12 12C8 12 5.5 9.5 5.5 5.5C9.5 5.5 12 8 12 12Z" />
+                      <path d="M12 14C16 14 18.5 11.5 18.5 7.5C14.5 7.5 12 10 12 14Z" />
+                    </svg>
+                  </span>
+                  <span class="causa-seed-status causa-seed-status--verde" data-i18n="causas.seedStatus">En diseño</span>
+                </div>
+                <h4 class="causa-seed-title" data-i18n="causas.seed5">Sembrando futuro.</h4>
+                <div class="causa-seed-bar causa-seed-bar--verde" aria-hidden="true"></div>
+              </article>
+
+              <article class="siex-glass-card siex-glass-card--light siex-glass-card--interactive causa-seed-card" role="listitem">
+                <div class="causa-seed-top">
+                  <span class="siex-glass-tile" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8.5" r="3.5" />
+                      <path d="M5.5 19.5C5.5 16.2 8.4 14 12 14C15.6 14 18.5 16.2 18.5 19.5" />
+                    </svg>
+                  </span>
+                  <span class="causa-seed-status" data-i18n="causas.seedStatus">En diseño</span>
+                </div>
+                <h4 class="causa-seed-title" data-i18n="causas.seed6">Apoyemos el talento de nuestra región.</h4>
+                <div class="causa-seed-bar" aria-hidden="true"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Transparencia obligatoria (9 campos) + Condiciones de control y cumplimiento -->
+          <div class="causas-governance-grid">
+            <article class="siex-glass-card siex-glass-card--light causas-gov-card" aria-labelledby="ficha-estructura-titulo">
+              <div>
+                <p class="causas-gov-kicker" data-i18n="causas.gov1Kicker">Estándar de transparencia</p>
+                <h3 class="causas-gov-title" id="ficha-estructura-titulo" data-i18n="causas.gov1Title">
+                  Estructura obligatoria de cada ficha de causa
+                </h3>
+              </div>
+
+              <ol class="ficha-schema-list">
+                <li class="ficha-schema-item">
+                  <span class="ficha-schema-num" aria-hidden="true">01</span>
+                  <span data-i18n="causas.s1">Nombre de la causa y resumen en lenguaje sencillo.</span>
+                </li>
+                <li class="ficha-schema-item">
+                  <span class="ficha-schema-num" aria-hidden="true">02</span>
+                  <span data-i18n="causas.s2">Necesidad que busca resolver y población beneficiaria.</span>
+                </li>
+                <li class="ficha-schema-item">
+                  <span class="ficha-schema-num" aria-hidden="true">03</span>
+                  <span data-i18n="causas.s3">Resultado concreto que se financiará.</span>
+                </li>
+                <li class="ficha-schema-item">
+                  <span class="ficha-schema-num" aria-hidden="true">04</span>
+                  <span data-i18n="causas.s4">Presupuesto desglosado y meta total.</span>
+                </li>
+                <li class="ficha-schema-item">
+                  <span class="ficha-schema-num" aria-hidden="true">05</span>
+                  <span data-i18n="causas.s5">Monto recaudado, monto pendiente y fecha de actualización.</span>
+                </li>
+                <li class="ficha-schema-item">
+                  <span class="ficha-schema-num" aria-hidden="true">06</span>
+                  <span data-i18n="causas.s6">Plazo de financiación y responsable de ejecución.</span>
+                </li>
+                <li class="ficha-schema-item">
+                  <span class="ficha-schema-num" aria-hidden="true">07</span>
+                  <span data-i18n="causas.s7">Mecanismo autorizado de recepción y administración del aporte.</span>
+                </li>
+                <li class="ficha-schema-item">
+                  <span class="ficha-schema-num" aria-hidden="true">08</span>
+                  <span data-i18n="causas.s8">Reglas para excedentes, metas no alcanzadas o cancelación de la iniciativa.</span>
+                </li>
+                <li class="ficha-schema-item ficha-schema-item--full">
+                  <span class="ficha-schema-num" aria-hidden="true">09</span>
+                  <span data-i18n="causas.s9">Reporte final con comprobantes y evidencias de ejecución.</span>
+                </li>
+              </ol>
+            </article>
+
+            <article class="siex-glass-card siex-glass-card--light causas-gov-card" aria-labelledby="control-cumplimiento-titulo">
+              <div>
+                <p class="causas-gov-kicker" data-i18n="causas.gov2Kicker">Gobernanza y respaldo legal</p>
+                <h3 class="causas-gov-title" id="control-cumplimiento-titulo" data-i18n="causas.gov2Title">
+                  Condiciones de control y cumplimiento
+                </h3>
+              </div>
+
+              <p class="control-text" data-i18n="causas.controlText">
+                Antes de habilitar pagos, la Fundación Edbertho Leal Quirós y sus asesores definirán
+                y validarán: entidad receptora, titularidad de la cuenta, tratamiento contable,
+                recibos o certificados que procedan, tratamiento tributario aplicable, protección de
+                datos, prevención de fraude, términos de uso y reglas de devolución o reasignación.
+              </p>
+
+              <p class="control-highlight" data-i18n="causas.controlHighlight">
+                No se anuncian beneficios tributarios sin validación jurídica y contable previa.
+              </p>
+
+              <div class="control-it-box">
+                <div data-i18n-html="causas.controlItHtml">
+                  <strong>Habilitación técnica controlada:</strong> los pagos en línea se activarán
+                  únicamente después de recibir la aprobación escrita del responsable institucional
+                  y los datos oficiales de la pasarela o entidad financiera.
+                </div>
+                <img
+                  class="siex-logo-png siex-logo-png--card"
+                  src="assets/img/logo-siex.png"
+                  alt=""
+                  aria-hidden="true"
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 9: FUNDADOR · DR. EDBERTHO LEAL QUIRÓS
+           ================================================================== -->
+      <section class="fundador-section" id="fundador" aria-labelledby="fundador-titulo">
+        <div class="portal-container">
+          <!-- Retrato Liquid Glass + Biografía y Cita institucional -->
+          <div class="fundador-hero-grid">
+            <article class="siex-glass-card fundador-portrait-card" aria-label="Retrato del Dr. Edbertho Leal Quirós" data-i18n-aria-label="fundador.portraitAria">
+              <button
+                type="button"
+                class="fundador-photo-btn"
+                data-gallery-group="fundador"
+                data-sky-src="assets/img/dr-edbertho-leal-quiros.jpg"
+                data-sky-alt="Dr. Edbertho Leal Quirós, Físico Puro y Doctor en Ingeniería Nuclear, visionario de SIE-X"
+                data-sky-caption="Dr. Edbertho Leal Quirós · Físico Puro & Doctor en Ingeniería Nuclear"
+                data-i18n-sky-alt="fundador.photoAlt"
+                data-i18n-sky-caption="fundador.photoCaption"
+                aria-label="Ampliar fotografía: Dr. Edbertho Leal Quirós"
+                data-i18n-aria-label="fundador.photoZoomAria"
+              >
+                <img
+                  src="assets/img/dr-edbertho-leal-quiros.jpg"
+                  alt="Dr. Edbertho Leal Quirós, Físico Puro y Doctor en Ingeniería Nuclear, visionario de SIE-X"
+                  data-i18n-alt="fundador.photoAlt"
+                  width="1024"
+                  height="576"
+                  loading="lazy"
+                >
+
+                <span class="fundador-photo-top" aria-hidden="true">
+                  <span class="fundador-photo-pill">
+                    <span class="inicio-dot"></span>
+                    <span data-i18n="fundador.cred3">Visionario de SIE-X</span>
+                  </span>
+                  <span class="fundador-photo-zoom">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M12.5 3.5H16.5V7.5M7.5 16.5H3.5V12.5M16.5 3.5L11.5 8.5M3.5 16.5L8.5 11.5" />
+                    </svg>
+                  </span>
+                </span>
+
+                <!-- Encabezado de la Foto -->
+                <span class="fundador-photo-plate">
+                  <span class="fundador-photo-plate-top">
+                    <span class="fundador-photo-name">Dr. Edbertho Leal Quirós</span>
+                    <img
+                      class="siex-logo-png siex-logo-png--card"
+                      src="assets/img/logo-siex.png"
+                      alt=""
+                      aria-hidden="true"
+                    >
+                  </span>
+                  <span class="fundador-photo-role" data-i18n="fundador.photoRole">
+                    Físico Puro &amp; Doctor en Ingeniería Nuclear
+                  </span>
+                  <span class="fundador-photo-loc">
+                    <span class="inicio-dot" aria-hidden="true"></span>
+                    <span>Macaravita, Santander • California, USA</span>
+                  </span>
+                </span>
+              </button>
+            </article>
+
+            <div class="fundador-bio-col">
+              <div>
+                <p class="siex-glass-pill fundador-eyebrow">
+                  <span class="inicio-dot" aria-hidden="true"></span>
+                  <span data-i18n="fundador.eyebrow">Fundador · Visionario de SIE-X</span>
+                </p>
+
+                <h2 class="fundador-title" id="fundador-titulo">
+                  Dr. Edbertho Leal Quirós
+                </h2>
+
+                <ul class="fundador-credentials" aria-label="Credenciales académicas y rol en SIE-X" data-i18n-aria-label="fundador.credsAria">
+                  <li class="fundador-cred-pill" data-i18n="fundador.cred1">Físico Puro</li>
+                  <li class="fundador-cred-dot" aria-hidden="true">•</li>
+                  <li class="fundador-cred-pill" data-i18n="fundador.cred2">Doctor en Ingeniería Nuclear</li>
+                  <li class="fundador-cred-dot" aria-hidden="true">•</li>
+                  <li class="fundador-cred-pill fundador-cred-pill--accent" data-i18n="fundador.cred3">Visionario de SIE-X</li>
+                </ul>
+
+                <p class="fundador-bio-text" data-i18n="fundador.bio">
+                  El Dr. Edbertho Leal Quirós es uno de los científicos colombianos de mayor
+                  trayectoria internacional en los campos de la física de plasma, la ingeniería
+                  nuclear, la criogenia avanzada y la astrofísica observacional. Con una carrera que
+                  abarca más de cuatro décadas en instituciones de primera línea de Estados Unidos,
+                  Europa, Japón y América Latina, concibió a SIE-X como un sueño científico y
+                  estratégico para Colombia: transformar a Macaravita, Santander, en un enclave
+                  astronómico de calibre mundial.
+                </p>
+              </div>
+
+              <article class="siex-glass-card fundador-quote-card" aria-label="Cita del Dr. Edbertho Leal Quirós" data-i18n-aria-label="fundador.quoteAria">
+                <div class="fundador-quote-head">
+                  <span class="fundador-quote-label" data-i18n="fundador.quoteLabel">Visión científica para Colombia</span>
+                  <span class="fundador-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <blockquote class="fundador-quote-text" data-i18n="fundador.quote">
+                  “Colombia posee en sus cumbres andinas una ventana incomparable hacia el cosmos.
+                  SIE-X nace para unir la ciencia de más alto nivel internacional con la soberanía
+                  científica de nuestro país y la educación de nuestras futuras generaciones.”
+                </blockquote>
+              </article>
+            </div>
+          </div>
+
+          <!-- Trayectoria Internacional · 4+ Décadas de Ciencia -->
+          <div class="trayectoria-block" aria-labelledby="trayectoria-titulo">
+            <div class="trayectoria-head">
+              <div>
+                <p class="trayectoria-kicker" data-i18n="fundador.trajKicker">TRAYECTORIA INTERNACIONAL</p>
+                <h3 class="trayectoria-heading" id="trayectoria-titulo">
+                  <span class="trayectoria-figure">4+</span>
+                  <span class="trayectoria-figure-label" data-i18n="fundador.trajHeadline">DÉCADAS DE CIENCIA</span>
+                </h3>
+              </div>
+
+              <span class="trayectoria-regions" data-i18n="fundador.trajRegions">
+                Estados Unidos · Europa · Japón · América Latina
+              </span>
+            </div>
+
+            <div class="trayectoria-grid" role="list" aria-label="Hitos académicos y de investigación del Dr. Edbertho Leal Quirós" data-i18n-aria-label="fundador.trajListAria">
+              <!-- 01 · Univ. Missouri -->
+              <article class="siex-glass-card trayectoria-card" role="listitem">
+                <div>
+                  <div class="trayectoria-card-top">
+                    <span class="trayectoria-num" aria-hidden="true">01</span>
+                    <span class="trayectoria-badge" data-i18n="fundador.t1Tag">Doctorado</span>
+                  </div>
+                  <h4 class="trayectoria-inst" data-i18n="fundador.t1Inst">Univ. Missouri</h4>
+                  <p class="trayectoria-degree" data-i18n="fundador.t1Degree">Ph.D. Nuclear</p>
+                  <p class="trayectoria-meta" data-i18n="fundador.t1Meta">Doctorado · Estados Unidos</p>
+                </div>
+                <div class="trayectoria-bar trayectoria-bar--oro" aria-hidden="true"></div>
+              </article>
+
+              <!-- 02 · UCLA -->
+              <article class="siex-glass-card trayectoria-card" role="listitem">
+                <div>
+                  <div class="trayectoria-card-top">
+                    <span class="trayectoria-num" aria-hidden="true">02</span>
+                    <span class="trayectoria-badge" data-i18n="fundador.t2Tag">Maestría</span>
+                  </div>
+                  <h4 class="trayectoria-inst">UCLA</h4>
+                  <p class="trayectoria-degree" data-i18n="fundador.t2Degree">M.Sc. Física</p>
+                  <p class="trayectoria-meta" data-i18n="fundador.t2Meta">Maestría · Los Ángeles, USA</p>
+                </div>
+                <div class="trayectoria-bar" aria-hidden="true"></div>
+              </article>
+
+              <!-- 03 · Univ. Nacional -->
+              <article class="siex-glass-card trayectoria-card" role="listitem">
+                <div>
+                  <div class="trayectoria-card-top">
+                    <span class="trayectoria-num" aria-hidden="true">03</span>
+                    <span class="trayectoria-badge trayectoria-badge--verde" data-i18n="fundador.t3Tag">Colombia</span>
+                  </div>
+                  <h4 class="trayectoria-inst" data-i18n="fundador.t3Inst">Univ. Nacional</h4>
+                  <p class="trayectoria-degree" data-i18n="fundador.t3Degree">Físico &amp; M.Sc.</p>
+                  <p class="trayectoria-meta" data-i18n="fundador.t3Meta">Formación Base · Colombia</p>
+                </div>
+                <div class="trayectoria-bar trayectoria-bar--verde" aria-hidden="true"></div>
+              </article>
+
+              <!-- 04 · UC Merced -->
+              <article class="siex-glass-card trayectoria-card" role="listitem">
+                <div>
+                  <div class="trayectoria-card-top">
+                    <span class="trayectoria-num" aria-hidden="true">04</span>
+                    <span class="trayectoria-badge trayectoria-badge--verde" data-i18n="fundador.t4Tag">Investigación</span>
+                  </div>
+                  <h4 class="trayectoria-inst">UC Merced</h4>
+                  <p class="trayectoria-degree" data-i18n="fundador.t4Degree">Investigador Nivel III</p>
+                  <p class="trayectoria-meta" data-i18n="fundador.t4Meta">Investigación · California, USA</p>
+                </div>
+                <div class="trayectoria-bar trayectoria-bar--verde" aria-hidden="true"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SELECCIÓN 10: CONTACTO (6 Formularios institucionales requeridos)
+           ================================================================== -->
+      <section class="contacto-section" id="contacto" aria-labelledby="contacto-titulo">
+        <div class="portal-container">
+          <header class="contacto-header">
+            <p class="siex-glass-pill contacto-eyebrow">
+              <span class="inicio-dot" aria-hidden="true"></span>
+              <span data-i18n="contacto.eyebrow">Contacto · Canales institucionales SIE-X</span>
+            </p>
+            <h2 class="contacto-title" id="contacto-titulo" data-i18n="contacto.title">
+              Conecta con SIE-X según tu necesidad o propuesta
+            </h2>
+            <p class="contacto-subtitle" data-i18n="contacto.subtitle">
+              Selecciona el formulario correspondiente para comunicarte con la Fundación Edbertho
+              Leal Quirós y el equipo del Observatorio Astrofísico de Macaravita.
+            </p>
+          </header>
+
+          <div class="contacto-hub-grid">
+            <!-- Panel izquierdo: Selector de los 6 formularios requeridos -->
+            <aside class="siex-glass-card contacto-sidebar" aria-label="Canales de contacto disponibles" data-i18n-aria-label="contacto.sidebarAria">
+              <div class="contacto-brand-box">
+                <div>
+                  <p class="contacto-brand-title" data-i18n="contacto.directTitle">Canal directo SIE-X</p>
+                  <a class="contacto-brand-mail" href="mailto:contacto@proyectosiex.org">contacto@proyectosiex.org</a>
+                </div>
+                <img
+                  class="siex-logo-png siex-logo-png--card"
+                  src="assets/img/logo-siex.png"
+                  alt=""
+                  aria-hidden="true"
+                >
+              </div>
+
+              <div class="contacto-tablist" role="tablist" aria-label="Formularios requeridos de SIE-X" data-i18n-aria-label="contacto.tablistAria">
+                <button
+                  type="button"
+                  class="contacto-tab"
+                  role="tab"
+                  id="tab-contacto"
+                  data-form-tab="contacto"
+                  aria-selected="true"
+                  aria-controls="panel-contacto"
+                >
+                  <span class="contacto-tab-num" aria-hidden="true">01</span>
+                  <span>
+                    <span class="contacto-tab-name" data-i18n="contacto.tab1Name">Contacto general</span>
+                    <span class="contacto-tab-hint" data-i18n="contacto.tab1Hint">Consultas generales · Consentimiento y antispam</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="contacto-tab"
+                  role="tab"
+                  id="tab-participa"
+                  data-form-tab="participa"
+                  aria-selected="false"
+                  aria-controls="panel-participa"
+                  tabindex="-1"
+                >
+                  <span class="contacto-tab-num" aria-hidden="true">02</span>
+                  <span>
+                    <span class="contacto-tab-name" data-i18n="contacto.tab2Name">Participa</span>
+                    <span class="contacto-tab-hint" data-i18n="contacto.tab2Hint">Perfil, organización, área y contribución</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="contacto-tab"
+                  role="tab"
+                  id="tab-iniciativa"
+                  data-form-tab="iniciativa"
+                  aria-selected="false"
+                  aria-controls="panel-iniciativa"
+                  tabindex="-1"
+                >
+                  <span class="contacto-tab-num" aria-hidden="true">03</span>
+                  <span>
+                    <span class="contacto-tab-name" data-i18n="contacto.tab3Name">Propón una iniciativa</span>
+                    <span class="contacto-tab-hint" data-i18n="contacto.tab3Hint">Comunidad, vereda, necesidad y población</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="contacto-tab"
+                  role="tab"
+                  id="tab-alianzas"
+                  data-form-tab="alianzas"
+                  aria-selected="false"
+                  aria-controls="panel-alianzas"
+                  tabindex="-1"
+                >
+                  <span class="contacto-tab-num" aria-hidden="true">04</span>
+                  <span>
+                    <span class="contacto-tab-name" data-i18n="contacto.tab4Name">Alianzas</span>
+                    <span class="contacto-tab-hint" data-i18n="contacto.tab4Hint">Entidades, colaboración y propuesta institucional</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="contacto-tab"
+                  role="tab"
+                  id="tab-prensa"
+                  data-form-tab="prensa"
+                  aria-selected="false"
+                  aria-controls="panel-prensa"
+                  tabindex="-1"
+                >
+                  <span class="contacto-tab-num" aria-hidden="true">05</span>
+                  <span>
+                    <span class="contacto-tab-name" data-i18n="contacto.tab5Name">Prensa</span>
+                    <span class="contacto-tab-hint" data-i18n="contacto.tab5Hint">Medios, periodistas, tema y fecha requerida</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="contacto-tab"
+                  role="tab"
+                  id="tab-boletin"
+                  data-form-tab="boletin"
+                  aria-selected="false"
+                  aria-controls="panel-boletin"
+                  tabindex="-1"
+                >
+                  <span class="contacto-tab-num" aria-hidden="true">06</span>
+                  <span>
+                    <span class="contacto-tab-name" data-i18n="contacto.tab6Name">Boletín</span>
+                    <span class="contacto-tab-hint" data-i18n="contacto.tab6Hint">Suscripción y mecanismo de baja</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="contacto-sidebar-meta">
+                <strong>Fundación Edbertho Leal Quirós</strong><br>
+                <span data-i18n="contacto.sidebarLocation">Macaravita, provincia de García Rovira, Santander, Colombia.</span><br>
+                <a class="contacto-brand-mail" href="#privacidad-modal" data-open-privacy="true" data-i18n="contacto.privacyLink">
+                  Ver aviso de privacidad y datos
+                </a>
+              </div>
+            </aside>
+
+            <!-- Panel derecho: Formularios interactivos -->
+            <div class="siex-glass-card contacto-panel-card">
+              <!-- 01 · CONTACTO GENERAL -->
+              <div
+                class="contacto-form-panel"
+                id="panel-contacto"
+                role="tabpanel"
+                aria-labelledby="tab-contacto"
+                data-form-panel="contacto"
+              >
+                <div class="contacto-form-head">
+                  <div>
+                    <p class="contacto-form-kicker" data-i18n="f1.kicker">Formulario 01 / 06</p>
+                    <h3 class="contacto-form-title" data-i18n="f1.title">Contacto general</h3>
+                    <p class="contacto-form-desc" data-i18n="f1.desc">
+                      Envíanos tus inquietudes o mensajes generales con verificación antispam y
+                      consentimiento de datos.
+                    </p>
+                  </div>
+                </div>
+
+                <form class="siex-form" data-form-title="Contacto general" data-i18n-form-title="f1.formTitle">
+                  <input class="siex-hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="cg-nombre" data-i18n-html="f1.lblNombre">Nombre <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="cg-nombre" name="Nombre" type="text" placeholder="Tu nombre completo" data-i18n-placeholder="f1.phNombre" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="cg-correo" data-i18n-html="f1.lblCorreo">Correo electrónico <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="cg-correo" name="Correo" type="email" placeholder="nombre@correo.com" data-i18n-placeholder="f1.phCorreo" required>
+                    </div>
+                  </div>
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="cg-tema" data-i18n-html="f1.lblTema">Tema <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="cg-tema" name="Tema" type="text" placeholder="Ej. Información sobre SIE-X" data-i18n-placeholder="f1.phTema" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="cg-ubicacion" data-i18n-html="f1.lblUbicacion">País / ciudad <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="cg-ubicacion" name="País / ciudad" type="text" placeholder="Ej. Colombia · Macaravita" data-i18n-placeholder="f1.phUbicacion" required>
+                    </div>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="cg-mensaje" data-i18n-html="f1.lblMensaje">Mensaje <span class="siex-req">*</span></label>
+                    <textarea class="siex-textarea" id="cg-mensaje" name="Mensaje" placeholder="Escribe aquí tu consulta o mensaje..." data-i18n-placeholder="f1.phMensaje" required></textarea>
+                  </div>
+
+                  <div class="siex-antispam-box">
+                    <label class="siex-antispam-prompt" for="cg-antispam" id="antispam-question">
+                      Verificación antispam: ¿Cuánto es 4 + 3?
+                    </label>
+                    <div class="siex-antispam-controls">
+                      <input
+                        class="siex-input siex-antispam-input"
+                        id="cg-antispam"
+                        name="antispam"
+                        type="number"
+                        inputmode="numeric"
+                        placeholder="Total"
+                        data-i18n-placeholder="f1.phAntispam"
+                        required
+                      >
+                      <button
+                        type="button"
+                        class="siex-glass-icon siex-antispam-refresh"
+                        id="btn-refresh-antispam"
+                        aria-label="Generar otra operación antispam"
+                        title="Cambiar operación"
+                        data-i18n-aria-label="f1.refreshAria"
+                        data-i18n-title="f1.refreshTitle"
+                      >
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4.5 10A5.5 5.5 0 1 1 6.2 14" />
+                          <path d="M4.5 6.5V10.2H8.2" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <label class="siex-consent">
+                    <input type="checkbox" name="Consentimiento" value="Autorizado" required>
+                    <span data-i18n="f1.consent">
+                      Acepto el tratamiento de mis datos personales por parte de la Fundación
+                      Edbertho Leal Quirós únicamente para atender este mensaje.
+                    </span>
+                  </label>
+
+                  <p class="siex-form-feedback" role="status" hidden></p>
+
+                  <div class="siex-form-actions">
+                    <div class="siex-glass-shell">
+                      <button type="submit" class="siex-glass-btn siex-glass-btn--cta siex-glass-btn--sm">
+                        <span data-i18n="f1.submit">Enviar mensaje</span>
+                      </button>
+                    </div>
+                    <button type="button" class="siex-glass-btn siex-glass-btn--primary siex-glass-btn--sm" data-action="copy-summary">
+                      <span data-i18n="form.copySummary">Copiar resumen</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 02 · PARTICIPA -->
+              <div
+                class="contacto-form-panel"
+                id="panel-participa"
+                role="tabpanel"
+                aria-labelledby="tab-participa"
+                data-form-panel="participa"
+                hidden
+              >
+                <div class="contacto-form-head">
+                  <div>
+                    <p class="contacto-form-kicker" data-i18n="f2.kicker">Formulario 02 / 06</p>
+                    <h3 class="contacto-form-title" data-i18n="f2.title">Participa en SIE-X</h3>
+                    <p class="contacto-form-desc" data-i18n="f2.desc">
+                      Cuéntanos tu perfil, tu área de interés y cómo deseas contribuir al desarrollo
+                      territorial.
+                    </p>
+                  </div>
+                </div>
+
+                <form class="siex-form" data-form-title="Participa" data-i18n-form-title="f2.formTitle">
+                  <input class="siex-hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="pa-contacto" data-i18n-html="f2.lblContacto">Datos de contacto (nombre y correo/teléfono) <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pa-contacto" name="Datos de contacto" type="text" placeholder="Nombre · correo@dominio.com · teléfono" data-i18n-placeholder="f2.phContacto" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="pa-perfil" data-i18n-html="f2.lblPerfil">Perfil <span class="siex-req">*</span></label>
+                      <select class="siex-select" id="pa-perfil" name="Perfil" required>
+                        <option value="" data-i18n="f2.optPerfil0">Selecciona tu perfil</option>
+                        <option value="Estudiante / Joven" data-i18n="f2.optPerfil1">Estudiante / Joven</option>
+                        <option value="Docente / Investigador" data-i18n="f2.optPerfil2">Docente / Investigador</option>
+                        <option value="Profesional / Técnico" data-i18n="f2.optPerfil3">Profesional / Técnico</option>
+                        <option value="Integrante de la comunidad" data-i18n="f2.optPerfil4">Integrante de la comunidad</option>
+                        <option value="Emprendedor / Sector productivo" data-i18n="f2.optPerfil5">Emprendedor / Sector productivo</option>
+                        <option value="Voluntario / Otro" data-i18n="f2.optPerfil6">Voluntario / Otro</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="pa-org" data-i18n-html="f2.lblOrg">Organización <span class="siex-optional">(o independiente)</span></label>
+                      <input class="siex-input" id="pa-org" name="Organización" type="text" placeholder="Institución, colectivo o independiente" data-i18n-placeholder="f2.phOrg">
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="pa-area" data-i18n-html="f2.lblArea">Área de interés <span class="siex-req">*</span></label>
+                      <select class="siex-select" id="pa-area" name="Área de interés" required>
+                        <option value="" data-i18n="f2.optArea0">Selecciona un área</option>
+                        <option value="Observatorio astrofísico" data-i18n="f2.optArea1">Observatorio astrofísico</option>
+                        <option value="Planetario híbrido y divulgación" data-i18n="f2.optArea2">Planetario híbrido y divulgación</option>
+                        <option value="Laboratorios ambientales (agua, tierra, aire, fauna y flora)" data-i18n="f2.optArea3">Laboratorios ambientales</option>
+                        <option value="Educación y formación tecnológica" data-i18n="f2.optArea4">Educación y formación tecnológica</option>
+                        <option value="Turismo científico y de naturaleza" data-i18n="f2.optArea5">Turismo científico y de naturaleza</option>
+                        <option value="Comunidad y semilleros" data-i18n="f2.optArea6">Comunidad y semilleros</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="pa-contribucion" data-i18n-html="f2.lblContrib">Tipo de contribución <span class="siex-req">*</span></label>
+                    <select class="siex-select" id="pa-contribucion" name="Tipo de contribución" required>
+                      <option value="" data-i18n="f2.optContrib0">Selecciona cómo deseas contribuir</option>
+                      <option value="Voluntariado" data-i18n="f2.optContrib1">Voluntariado</option>
+                      <option value="Formación / Mentoría" data-i18n="f2.optContrib2">Formación / Mentoría</option>
+                      <option value="Investigación científica o técnica" data-i18n="f2.optContrib3">Investigación científica o técnica</option>
+                      <option value="Gestión comunitaria o divulgación" data-i18n="f2.optContrib4">Gestión comunitaria o divulgación</option>
+                      <option value="Otra contribución" data-i18n="f2.optContrib5">Otra contribución</option>
+                    </select>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="pa-propuesta" data-i18n-html="f2.lblPropuesta">Propuesta <span class="siex-req">*</span></label>
+                    <textarea class="siex-textarea" id="pa-propuesta" name="Propuesta" placeholder="Describe cómo te gustaría participar o aportar en SIE-X..." data-i18n-placeholder="f2.phPropuesta" required></textarea>
+                  </div>
+
+                  <label class="siex-consent">
+                    <input type="checkbox" name="Consentimiento" value="Autorizado" required>
+                    <span data-i18n="f2.consent">
+                      Autorizo a la Fundación Edbertho Leal Quirós para contactarme y gestionar mi
+                      participación en SIE-X.
+                    </span>
+                  </label>
+
+                  <p class="siex-form-feedback" role="status" hidden></p>
+
+                  <div class="siex-form-actions">
+                    <div class="siex-glass-shell">
+                      <button type="submit" class="siex-glass-btn siex-glass-btn--cta siex-glass-btn--sm">
+                        <span data-i18n="f2.submit">Enviar postulación</span>
+                      </button>
+                    </div>
+                    <button type="button" class="siex-glass-btn siex-glass-btn--primary siex-glass-btn--sm" data-action="copy-summary">
+                      <span data-i18n="form.copySummary">Copiar resumen</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 03 · PROPÓN UNA INICIATIVA -->
+              <div
+                class="contacto-form-panel"
+                id="panel-iniciativa"
+                role="tabpanel"
+                aria-labelledby="tab-iniciativa"
+                data-form-panel="iniciativa"
+                hidden
+              >
+                <div class="contacto-form-head">
+                  <div>
+                    <p class="contacto-form-kicker" data-i18n="f3.kicker">Formulario 03 / 06</p>
+                    <h3 class="contacto-form-title" data-i18n="f3.title">Propón una iniciativa</h3>
+                    <p class="contacto-form-desc" data-i18n="f3.desc">
+                      Presenta una necesidad o iniciativa comunitaria de tu vereda o municipio para
+                      evaluarla con el equipo de SIE-X.
+                    </p>
+                  </div>
+                </div>
+
+                <form class="siex-form" data-form-title="Propón una iniciativa" data-i18n-form-title="f3.formTitle">
+                  <input class="siex-hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="pi-nombre" data-i18n-html="f3.lblNombre">Nombre <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pi-nombre" name="Nombre" type="text" placeholder="Tu nombre completo" data-i18n-placeholder="f3.phNombre" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="pi-vereda" data-i18n-html="f3.lblVereda">Comunidad / vereda <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pi-vereda" name="Comunidad / vereda" type="text" placeholder="Ej. Vereda / casco urbano de Macaravita" data-i18n-placeholder="f3.phVereda" required>
+                    </div>
+                  </div>
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="pi-necesidad" data-i18n-html="f3.lblNecesidad">Necesidad <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pi-necesidad" name="Necesidad" type="text" placeholder="¿Qué reto o necesidad busca atender?" data-i18n-placeholder="f3.phNecesidad" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="pi-poblacion" data-i18n-html="f3.lblPoblacion">Población <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pi-poblacion" name="Población" type="text" placeholder="Ej. Niños, jóvenes, familias rurales..." data-i18n-placeholder="f3.phPoblacion" required>
+                    </div>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="pi-descripcion" data-i18n-html="f3.lblDescripcion">Descripción <span class="siex-req">*</span></label>
+                    <textarea class="siex-textarea" id="pi-descripcion" name="Descripción" placeholder="Explica en qué consiste la iniciativa y el impacto esperado..." data-i18n-placeholder="f3.phDescripcion" required></textarea>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="pi-datos" data-i18n-html="f3.lblDatos">Datos de contacto <span class="siex-req">*</span></label>
+                    <input class="siex-input" id="pi-datos" name="Datos de contacto" type="text" placeholder="Correo electrónico y/o teléfono" data-i18n-placeholder="f3.phDatos" required>
+                  </div>
+
+                  <label class="siex-consent">
+                    <input type="checkbox" name="Autorización" value="Autorizado" required>
+                    <span data-i18n="f3.consent">
+                      Autorizo a SIE-X y a la Fundación Edbertho Leal Quirós para revisar esta
+                      iniciativa y comunicarse conmigo para ampliar la información.
+                    </span>
+                  </label>
+
+                  <p class="siex-form-feedback" role="status" hidden></p>
+
+                  <div class="siex-form-actions">
+                    <div class="siex-glass-shell">
+                      <button type="submit" class="siex-glass-btn siex-glass-btn--cta siex-glass-btn--sm">
+                        <span data-i18n="f3.submit">Enviar iniciativa</span>
+                      </button>
+                    </div>
+                    <button type="button" class="siex-glass-btn siex-glass-btn--primary siex-glass-btn--sm" data-action="copy-summary">
+                      <span data-i18n="form.copySummary">Copiar resumen</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 04 · ALIANZAS -->
+              <div
+                class="contacto-form-panel"
+                id="panel-alianzas"
+                role="tabpanel"
+                aria-labelledby="tab-alianzas"
+                data-form-panel="alianzas"
+                hidden
+              >
+                <div class="contacto-form-head">
+                  <div>
+                    <p class="contacto-form-kicker" data-i18n="f4.kicker">Formulario 04 / 06</p>
+                    <h3 class="contacto-form-title" data-i18n="f4.title">Alianzas institucionales</h3>
+                    <p class="contacto-form-desc" data-i18n="f4.desc">
+                      Articulemos capacidades entre universidades, empresas, entidades públicas y
+                      cooperación internacional.
+                    </p>
+                  </div>
+                </div>
+
+                <form class="siex-form" data-form-title="Alianzas" data-i18n-form-title="f4.formTitle">
+                  <input class="siex-hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="al-org" data-i18n-html="f4.lblOrg">Organización <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="al-org" name="Organización" type="text" placeholder="Nombre de la entidad u organización" data-i18n-placeholder="f4.phOrg" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="al-tipo" data-i18n-html="f4.lblTipo">Tipo de entidad <span class="siex-req">*</span></label>
+                      <select class="siex-select" id="al-tipo" name="Tipo de entidad" required>
+                        <option value="" data-i18n="f4.optTipo0">Selecciona tipo de entidad</option>
+                        <option value="Universidad / Centro de investigación" data-i18n="f4.optTipo1">Universidad / Centro de investigación</option>
+                        <option value="Empresa / Sector privado" data-i18n="f4.optTipo2">Empresa / Sector privado</option>
+                        <option value="Entidad pública / Gobierno" data-i18n="f4.optTipo3">Entidad pública / Gobierno</option>
+                        <option value="Fundación / Organización social" data-i18n="f4.optTipo4">Fundación / Organización social</option>
+                        <option value="Cooperación internacional" data-i18n="f4.optTipo5">Cooperación internacional</option>
+                        <option value="Otra entidad" data-i18n="f4.optTipo6">Otra entidad</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="al-persona" data-i18n-html="f4.lblPersona">Persona de contacto <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="al-persona" name="Persona de contacto" type="text" placeholder="Nombre y cargo" data-i18n-placeholder="f4.phPersona" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="al-area" data-i18n-html="f4.lblArea">Área de colaboración <span class="siex-req">*</span></label>
+                      <select class="siex-select" id="al-area" name="Área de colaboración" required>
+                        <option value="" data-i18n="f4.optArea0">Selecciona área</option>
+                        <option value="Investigación científica y astronomía" data-i18n="f4.optArea1">Investigación científica y astronomía</option>
+                        <option value="Educación, formación y semilleros" data-i18n="f4.optArea2">Educación, formación y semilleros</option>
+                        <option value="Tecnología e innovación" data-i18n="f4.optArea3">Tecnología e innovación</option>
+                        <option value="Conservación y monitoreo ambiental" data-i18n="f4.optArea4">Conservación y monitoreo ambiental</option>
+                        <option value="Turismo científico y desarrollo productivo" data-i18n="f4.optArea5">Turismo científico y desarrollo productivo</option>
+                        <option value="Cooperación técnica o financiera" data-i18n="f4.optArea6">Cooperación técnica o financiera</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="al-propuesta" data-i18n-html="f4.lblPropuesta">Propuesta <span class="siex-req">*</span></label>
+                    <textarea class="siex-textarea" id="al-propuesta" name="Propuesta" placeholder="Describe la propuesta de colaboración, capacidades y alcance esperado..." data-i18n-placeholder="f4.phPropuesta" required></textarea>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="al-datos" data-i18n-html="f4.lblDatos">Datos de contacto <span class="siex-req">*</span></label>
+                    <input class="siex-input" id="al-datos" name="Datos" type="text" placeholder="Correo institucional, teléfono y país/ciudad" data-i18n-placeholder="f4.phDatos" required>
+                  </div>
+
+                  <label class="siex-consent">
+                    <input type="checkbox" name="Consentimiento" value="Autorizado" required>
+                    <span data-i18n="f4.consent">
+                      Autorizo el uso de estos datos por la Fundación Edbertho Leal Quirós para
+                      coordinar conversaciones sobre alianzas.
+                    </span>
+                  </label>
+
+                  <p class="siex-form-feedback" role="status" hidden></p>
+
+                  <div class="siex-form-actions">
+                    <div class="siex-glass-shell">
+                      <button type="submit" class="siex-glass-btn siex-glass-btn--cta siex-glass-btn--sm">
+                        <span data-i18n="f4.submit">Enviar propuesta de alianza</span>
+                      </button>
+                    </div>
+                    <button type="button" class="siex-glass-btn siex-glass-btn--primary siex-glass-btn--sm" data-action="copy-summary">
+                      <span data-i18n="form.copySummary">Copiar resumen</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 05 · PRENSA -->
+              <div
+                class="contacto-form-panel"
+                id="panel-prensa"
+                role="tabpanel"
+                aria-labelledby="tab-prensa"
+                data-form-panel="prensa"
+                hidden
+              >
+                <div class="contacto-form-head">
+                  <div>
+                    <p class="contacto-form-kicker" data-i18n="f5.kicker">Formulario 05 / 06</p>
+                    <h3 class="contacto-form-title" data-i18n="f5.title">Prensa y medios</h3>
+                    <p class="contacto-form-desc" data-i18n="f5.desc">
+                      Canal para entrevistas, material informativo oficial, vocerías y cobertura de
+                      SIE-X.
+                    </p>
+                  </div>
+                </div>
+
+                <form class="siex-form" data-form-title="Prensa" data-i18n-form-title="f5.formTitle">
+                  <input class="siex-hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="pr-medio" data-i18n-html="f5.lblMedio">Medio <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pr-medio" name="Medio" type="text" placeholder="Ej. Radio, prensa o medio digital" data-i18n-placeholder="f5.phMedio" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="pr-periodista" data-i18n-html="f5.lblPeriodista">Periodista <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pr-periodista" name="Periodista" type="text" placeholder="Nombre completo del periodista" data-i18n-placeholder="f5.phPeriodista" required>
+                    </div>
+                  </div>
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="pr-contacto" data-i18n-html="f5.lblContacto">Contacto <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pr-contacto" name="Contacto" type="text" placeholder="Correo y teléfono directo" data-i18n-placeholder="f5.phContacto" required>
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="pr-fecha" data-i18n-html="f5.lblFecha">Fecha requerida <span class="siex-req">*</span></label>
+                      <input class="siex-input" id="pr-fecha" name="Fecha requerida" type="date" required>
+                    </div>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="pr-tema" data-i18n-html="f5.lblTema">Tema <span class="siex-req">*</span></label>
+                    <input class="siex-input" id="pr-tema" name="Tema" type="text" placeholder="Ej. Entrevista sobre el Observatorio Astrofísico de Macaravita" data-i18n-placeholder="f5.phTema" required>
+                  </div>
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="pr-solicitud" data-i18n-html="f5.lblSolicitud">Descripción de solicitud <span class="siex-req">*</span></label>
+                    <textarea class="siex-textarea" id="pr-solicitud" name="Descripción de solicitud" placeholder="Especifica el enfoque, formato requerido y horario propuesto..." data-i18n-placeholder="f5.phSolicitud" required></textarea>
+                  </div>
+
+                  <label class="siex-consent">
+                    <input type="checkbox" name="Consentimiento" value="Autorizado" required>
+                    <span data-i18n="f5.consent">
+                      Autorizo el tratamiento de mis datos de contacto para gestionar esta solicitud
+                      de prensa.
+                    </span>
+                  </label>
+
+                  <p class="siex-form-feedback" role="status" hidden></p>
+
+                  <div class="siex-form-actions">
+                    <div class="siex-glass-shell">
+                      <button type="submit" class="siex-glass-btn siex-glass-btn--cta siex-glass-btn--sm">
+                        <span data-i18n="f5.submit">Enviar solicitud de prensa</span>
+                      </button>
+                    </div>
+                    <button type="button" class="siex-glass-btn siex-glass-btn--primary siex-glass-btn--sm" data-action="copy-summary">
+                      <span data-i18n="form.copySummary">Copiar resumen</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 06 · BOLETÍN -->
+              <div
+                class="contacto-form-panel"
+                id="panel-boletin"
+                role="tabpanel"
+                aria-labelledby="tab-boletin"
+                data-form-panel="boletin"
+                hidden
+              >
+                <div class="contacto-form-head">
+                  <div>
+                    <p class="contacto-form-kicker" data-i18n="f6.kicker">Formulario 06 / 06</p>
+                    <h3 class="contacto-form-title" data-i18n="f6.title">Boletín informativo SIE-X</h3>
+                    <p class="contacto-form-desc" data-i18n="f6.desc">
+                      Recibe noticias, avances del territorio, convocatorias y resultados de
+                      SIE-X con mecanismo de baja disponible en cualquier momento.
+                    </p>
+                  </div>
+                </div>
+
+                <form class="siex-form" data-form-title="Suscripción al Boletín" data-i18n-form-title="f6.formTitle">
+                  <input class="siex-hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                  <div class="siex-field">
+                    <label class="siex-label" for="bo-correo" data-i18n-html="f6.lblCorreo">Correo electrónico <span class="siex-req">*</span></label>
+                    <input class="siex-input" id="bo-correo" name="Correo" type="email" placeholder="nombre@correo.com" data-i18n-placeholder="f6.phCorreo" required>
+                  </div>
+
+                  <div class="siex-field-row">
+                    <div class="siex-field">
+                      <label class="siex-label" for="bo-nombre" data-i18n-html="f6.lblNombre">Nombre <span class="siex-optional">(opcional)</span></label>
+                      <input class="siex-input" id="bo-nombre" name="Nombre" type="text" placeholder="Tu nombre" data-i18n-placeholder="f6.phNombre">
+                    </div>
+                    <div class="siex-field">
+                      <label class="siex-label" for="bo-pais" data-i18n-html="f6.lblPais">País <span class="siex-optional">(opcional)</span></label>
+                      <input class="siex-input" id="bo-pais" name="País" type="text" placeholder="Ej. Colombia" data-i18n-placeholder="f6.phPais">
+                    </div>
+                  </div>
+
+                  <label class="siex-consent">
+                    <input type="checkbox" name="Consentimiento" value="Acepto recibir el boletín de SIE-X" required>
+                    <span data-i18n="f6.consent">
+                      Consiento recibir el boletín informativo de SIE-X enviado por la Fundación
+                      Edbertho Leal Quirós y sé que puedo solicitar mi baja en cualquier momento.
+                    </span>
+                  </label>
+
+                  <p class="siex-form-feedback" role="status" hidden></p>
+
+                  <div class="siex-form-actions">
+                    <div class="siex-glass-shell">
+                      <button type="submit" class="siex-glass-btn siex-glass-btn--cta siex-glass-btn--sm">
+                        <span data-i18n="f6.submit">Suscribirme al boletín</span>
+                      </button>
+                    </div>
+                    <button type="button" class="siex-glass-btn siex-glass-btn--primary siex-glass-btn--sm" data-action="copy-summary">
+                      <span data-i18n="f6.copyRequest">Copiar solicitud</span>
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Mecanismo explícito de baja del boletín -->
+                <div class="boletin-baja-box" aria-label="Mecanismo de baja del boletín" data-i18n-aria-label="f6.unsubAria">
+                  <div class="boletin-baja-head">
+                    <h4 class="boletin-baja-title" data-i18n="f6.unsubTitle">Mecanismo de baja del boletín</h4>
+                  </div>
+                  <p class="boletin-baja-note" data-i18n="f6.unsubNote">
+                    Cada edición incluye un enlace de cancelación directa. También puedes solicitar
+                    tu baja inmediata ingresando tu correo aquí:
+                  </p>
+                  <div class="boletin-baja-row">
+                    <label class="sr-only" for="boletin-baja-email" data-i18n="f6.unsubLabel">Correo para darse de baja</label>
+                    <input
+                      class="siex-input"
+                      id="boletin-baja-email"
+                      type="email"
+                      placeholder="Correo registrado para baja"
+                      data-i18n-placeholder="f6.unsubPh"
+                    >
+                    <button
+                      type="button"
+                      class="siex-glass-btn siex-glass-btn--secondary siex-glass-btn--sm"
+                      id="btn-boletin-baja"
+                    >
+                      <span data-i18n="f6.unsubBtn">Solicitar baja</span>
+                    </button>
+                  </div>
+                  <p class="siex-form-feedback" id="boletin-baja-feedback" role="status" hidden></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Liquid Glass: Aviso base de Privacidad y Tratamiento de Datos -->
+    <div
+      class="iniciativa-modal"
+      id="privacidad-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacidad-modal-titulo"
+      hidden
+    >
+      <div class="siex-glass-card iniciativa-dialog">
+        <div class="iniciativa-dialog-head">
+          <div>
+            <h3 class="iniciativa-dialog-title" id="privacidad-modal-titulo" data-i18n="privacy.title">
+              Aviso de Privacidad y Tratamiento de Datos
+            </h3>
+            <p class="iniciativa-dialog-sub" data-i18n="privacy.sub">
+              Fundación Edbertho Leal Quirós · Borrador base sujeto a revisión jurídica
+            </p>
+          </div>
+          <button
+            type="button"
+            class="siex-glass-icon"
+            id="btn-close-privacidad"
+            aria-label="Cerrar aviso de privacidad"
+            data-i18n-aria-label="privacy.closeAria"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="contacto-form-desc" data-i18n-html="privacy.p1Html">
+          Los datos suministrados en los formularios de SIE-X serán utilizados por la
+          <strong>Fundación Edbertho Leal Quirós</strong> únicamente para responder consultas,
+          gestionar solicitudes de participación, iniciativas comunitarias, alianzas, prensa o el
+          envío del boletín informativo conforme al marco legal colombiano de protección de datos
+          personales (Ley 1581 de 2012).
+        </p>
+        <p class="contacto-form-desc" data-i18n-html="privacy.p2Html">
+          El titular podrá ejercer sus derechos de consulta, actualización, rectificación o
+          supresión (incluida la baja del boletín) escribiendo a
+          <a class="contacto-brand-mail" href="mailto:contacto@proyectosiex.org">contacto@proyectosiex.org</a>.
+          Este texto base deberá reemplazarse por la Política de Privacidad definitiva aprobada por
+          el equipo jurídico antes de la publicación final en producción.
+        </p>
+      </div>
+    </div>
+
+    <!-- Visor ampliado (Lightbox) para las fotografías del cielo de Macaravita -->
+    <div
+      class="sky-lightbox"
+      id="sky-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sky-lightbox-title"
+      hidden
+    >
+      <div class="siex-glass-card sky-lightbox-dialog">
+        <div class="sky-lightbox-top">
+          <h3 class="sky-lightbox-title" id="sky-lightbox-title" data-i18n="lightbox.defaultTitle">Cielo de Macaravita</h3>
+          <button
+            type="button"
+            class="siex-glass-icon"
+            id="sky-lightbox-close"
+            aria-label="Cerrar imagen ampliada"
+            data-i18n-aria-label="lightbox.closeAria"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" />
+            </svg>
+          </button>
+        </div>
+
+        <figure class="sky-lightbox-figure">
+          <img id="sky-lightbox-img" alt="">
+        </figure>
+
+        <div class="sky-lightbox-nav">
+          <button type="button" class="siex-glass-icon" id="sky-lightbox-prev" aria-label="Fotografía anterior" data-i18n-aria-label="lightbox.prevAria">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <span class="sky-lightbox-counter" id="sky-lightbox-counter">01 / 04</span>
+          <button type="button" class="siex-glass-icon" id="sky-lightbox-next" aria-label="Siguiente fotografía" data-i18n-aria-label="lightbox.nextAria">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie de página institucional -->
+    <footer class="portal-footer">
+      <div class="portal-container portal-footer-inner">
+        <div class="portal-footer-brand">
+          <img
+            class="siex-logo-png siex-logo-png--footer"
+            src="assets/img/logo-siex.png"
+            alt="Logo SIE-X"
+            data-i18n-alt="brand.logoAlt"
+            width="550"
+            height="373"
+          >
+          <div>
+            <p class="portal-footer-title" data-i18n="footer.title">SIE-X · Observatorio Astrofísico de Macaravita</p>
+            <p class="portal-footer-sub" data-i18n="footer.sub">Fundación Edbertho Leal Quirós · Macaravita, Santander, Colombia</p>
+          </div>
+        </div>
+
+        <div class="portal-footer-links">
+          <a class="portal-footer-mail" href="mailto:contacto@proyectosiex.org">contacto@proyectosiex.org</a>
+          <button
+            type="button"
+            class="portal-intro-btn"
+            data-open-privacy="true"
+          >
+            <span data-i18n="footer.privacy">Privacidad y datos</span>
+          </button>
+          <button
+            type="button"
+            class="portal-intro-btn"
+            data-action="return-intro"
+          >
+            <span data-i18n="footer.replayIntro">Ver animación de inicio</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/hero-animation.js" defer></script>
+  <script src="js/construyendo-carousel.js" defer></script>
+  <script src="js/territorio-gallery.js" defer></script>
+  <script src="js/causas-config.js" defer></script>
+  <script src="js/causas-siex.js" defer></script>
+  <script src="js/contacto-forms.js" defer></script>
+</body>
+</html>

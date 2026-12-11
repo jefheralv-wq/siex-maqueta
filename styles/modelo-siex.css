@@ -1,0 +1,408 @@
+/* ==========================================================================
+   SIE-X · Selección 5: EL MODELO SIE-X
+   "Un modelo de desarrollo desde adentro hacia afuera"
+   Arquitectura dual Liquid Glass: Cinco principios + Dimensiones del modelo.
+   Cumplimiento estricto: HEX oficiales, 60/25/10/5, Arial único, WCAG AA.
+   ========================================================================== */
+
+.modelo-section {
+  position: relative;
+  background-color: var(--siex-noche);
+  color: var(--siex-blanco);
+  padding: clamp(3.75rem, 7vw, 6rem) 0 clamp(4.25rem, 7.5vw, 6.25rem);
+  scroll-margin-top: 76px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.modelo-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 52% at 22% 18%, rgba(7, 84, 188, 0.28) 0%, rgba(10, 27, 61, 0) 68%),
+    radial-gradient(ellipse 52% 46% at 84% 74%, rgba(0, 147, 69, 0.14) 0%, rgba(10, 27, 61, 0) 64%),
+    radial-gradient(ellipse 38% 32% at 74% 22%, rgba(242, 182, 50, 0.08) 0%, rgba(10, 27, 61, 0) 65%);
+}
+
+.modelo-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(234, 241, 251, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 241, 251, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 42%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 42%, #000 32%, transparent 100%);
+}
+
+.modelo-section .portal-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   1. Cabecera + Diagrama concéntrico "desde adentro hacia afuera"
+   ========================================================================== */
+.modelo-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.modelo-eyebrow {
+  margin: 0 0 1.1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.modelo-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.15rem, 4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--siex-blanco);
+}
+
+.modelo-lead {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.65vw, 1.22rem);
+  line-height: 1.62;
+  color: var(--siex-bruma);
+  max-width: 640px;
+}
+
+/* Panel Liquid Glass con diagrama radial "desde adentro hacia afuera" */
+.modelo-diagram-card {
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.modelo-orbit-box {
+  position: relative;
+  width: min(330px, 100%);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modelo-orbit-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.modelo-orbit-center {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 46px;
+  border-radius: var(--siex-radius-pill);
+  background: rgba(10, 27, 61, 0.88);
+  border: 1px solid rgba(234, 241, 251, 0.36);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 0 24px rgba(7, 84, 188, 0.55);
+}
+
+.modelo-orbit-center img {
+  height: 24px;
+}
+
+.modelo-orbit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.modelo-orbit-tag {
+  padding: 0.25rem 0.68rem;
+  border-radius: var(--siex-radius-pill);
+  border: 1px solid rgba(234, 241, 251, 0.22);
+  background: rgba(10, 27, 61, 0.56);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--siex-bruma);
+  white-space: nowrap;
+}
+
+.modelo-orbit-tag--core {
+  border-color: rgba(0, 147, 69, 0.6);
+  color: var(--siex-blanco);
+}
+
+/* ==========================================================================
+   2. Arquitectura Dual Liquid Glass: Cinco principios + Dimensiones del modelo
+   ========================================================================== */
+.modelo-dual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.modelo-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.8vw, 2.15rem);
+}
+
+.modelo-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(234, 241, 251, 0.16);
+}
+
+.modelo-panel-kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--siex-bruma);
+}
+
+.modelo-panel-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--siex-blanco);
+}
+
+.modelo-panel-count {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--siex-oro);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* Lista de los cinco principios */
+.principios-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.principio-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  padding: 0.82rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(10, 27, 61, 0.48);
+  border: 1px solid rgba(234, 241, 251, 0.14);
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms var(--siex-ease-entrance);
+}
+
+.principio-item:hover {
+  border-color: rgba(234, 241, 251, 0.36);
+  background: rgba(7, 84, 188, 0.22);
+  transform: translateX(3px);
+}
+
+.principio-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(7, 84, 188, 0.85) 0%, rgba(10, 27, 61, 0.92) 100%);
+  border: 1px solid rgba(234, 241, 251, 0.3);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+  flex-shrink: 0;
+}
+
+.principio-num--verde {
+  background: linear-gradient(145deg, rgba(0, 147, 69, 0.82) 0%, rgba(10, 27, 61, 0.92) 100%);
+  border-color: rgba(0, 147, 69, 0.6);
+}
+
+.principio-name {
+  margin: 0 0 0.2rem;
+  font-size: 1.03125rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+  line-height: 1.25;
+}
+
+.principio-desc {
+  margin: 0;
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  color: var(--siex-bruma);
+}
+
+/* Matriz semántica de Dimensiones del modelo (tabla accesible en cristal) */
+.dimensiones-table-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dimensiones-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.7rem;
+  margin-top: -0.7rem;
+}
+
+.dimensiones-table thead th {
+  text-align: left;
+  padding: 0 0.9rem 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--siex-bruma);
+  border-bottom: 1px solid rgba(234, 241, 251, 0.14);
+}
+
+.dimensiones-table tbody tr {
+  background: rgba(10, 27, 61, 0.52);
+  transition: background-color 220ms ease;
+}
+
+.dimensiones-table tbody tr:hover {
+  background: rgba(7, 84, 188, 0.24);
+}
+
+.dimensiones-table tbody td {
+  padding: 0.9rem 0.95rem;
+  vertical-align: middle;
+  border-top: 1px solid rgba(234, 241, 251, 0.14);
+  border-bottom: 1px solid rgba(234, 241, 251, 0.14);
+}
+
+.dimensiones-table tbody td:first-child {
+  border-left: 1px solid rgba(234, 241, 251, 0.14);
+  border-radius: 14px 0 0 14px;
+  width: 41%;
+}
+
+.dimensiones-table tbody td:last-child {
+  border-right: 1px solid rgba(234, 241, 251, 0.14);
+  border-radius: 0 14px 14px 0;
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  color: var(--siex-bruma);
+}
+
+.dim-cell-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+  line-height: 1.25;
+}
+
+.dim-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--siex-azul);
+  box-shadow: 0 0 10px rgba(7, 84, 188, 0.9);
+  flex-shrink: 0;
+}
+
+.dim-dot--verde {
+  background-color: var(--siex-verde);
+  box-shadow: 0 0 10px rgba(0, 147, 69, 0.9);
+}
+
+/* ==========================================================================
+   Responsivo: PC, Tablet y Celular
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .modelo-section {
+    scroll-margin-top: 112px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .modelo-top-grid,
+  .modelo-dual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .modelo-section {
+    scroll-margin-top: 144px;
+  }
+  /* Tabla semántica convertida limpiamente a tarjetas apiladas en celular */
+  .dimensiones-table thead {
+    display: none;
+  }
+  .dimensiones-table,
+  .dimensiones-table tbody,
+  .dimensiones-table tr,
+  .dimensiones-table td {
+    display: block;
+    width: 100%;
+  }
+  .dimensiones-table {
+    margin-top: 0;
+  }
+  .dimensiones-table tbody tr {
+    margin-bottom: 0.75rem;
+    border-radius: 14px;
+    border: 1px solid rgba(234, 241, 251, 0.16);
+    padding: 0.85rem 0.95rem;
+  }
+  .dimensiones-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  .dimensiones-table tbody td {
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+  }
+  .dimensiones-table tbody td:first-child {
+    margin-bottom: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .principio-item,
+  .dimensiones-table tbody tr {
+    transition: none;
+  }
+}

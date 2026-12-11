@@ -1,0 +1,773 @@
+/* ==========================================================================
+   SIE-X · Selección 3: ¿QUÉ ESTAMOS CONSTRUYENDO?
+   Interfaz interactiva de recuadros holográficos Liquid Glass basada en la
+   animación de referencia. Cumplimiento estricto: HEX oficiales, Arial, WCAG AA.
+   ========================================================================== */
+
+.construyendo-section {
+  position: relative;
+  background-color: var(--siex-noche);
+  color: var(--siex-blanco);
+  padding: clamp(3.75rem, 7vw, 6rem) 0 clamp(4.25rem, 7.5vw, 6.25rem);
+  scroll-margin-top: 76px;
+  overflow: hidden;
+  isolation: isolate;
+  border-top: 1px solid rgba(234, 241, 251, 0.12);
+}
+
+/* Atmósfera y arco orbital luminoso inferior (referencia de la animación) */
+.construyendo-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 42%, rgba(7, 84, 188, 0.24) 0%, rgba(10, 27, 61, 0) 68%),
+    radial-gradient(ellipse 52% 40% at 18% 82%, rgba(0, 147, 69, 0.14) 0%, rgba(10, 27, 61, 0) 65%),
+    radial-gradient(ellipse 52% 40% at 84% 78%, rgba(7, 84, 188, 0.18) 0%, rgba(10, 27, 61, 0) 65%);
+}
+
+/* Canvas de espectro/onda científica de fondo (60 fps solo cuando es visible) */
+.construyendo-wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* Arco orbital luminoso inferior */
+.construyendo-horizon {
+  position: absolute;
+  left: 50%;
+  bottom: -240px;
+  transform: translateX(-50%);
+  width: min(1480px, 155vw);
+  height: 360px;
+  border-radius: 50%;
+  border-top: 2px solid rgba(7, 84, 188, 0.55);
+  box-shadow:
+    0 -12px 46px rgba(7, 84, 188, 0.34),
+    inset 0 10px 30px rgba(234, 241, 251, 0.08);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.construyendo-section .portal-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Encabezado de la sección */
+.construyendo-header {
+  max-width: 880px;
+  margin: 0 auto clamp(2rem, 4vw, 2.85rem);
+  text-align: center;
+}
+
+.construyendo-eyebrow {
+  margin: 0 0 1.1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.construyendo-title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--siex-blanco);
+}
+
+.construyendo-subtitle {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--siex-bruma);
+}
+
+/* ==========================================================================
+   Selector rápido de componentes (5 píldoras cristalinas interactivas)
+   ========================================================================== */
+.construyendo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.construyendo-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.48rem 1rem;
+  border-radius: var(--siex-radius-pill);
+  border: 1px solid rgba(234, 241, 251, 0.24);
+  background: rgba(10, 27, 61, 0.66);
+  color: var(--siex-bruma);
+  font-family: var(--siex-fuente);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 200ms var(--siex-ease-entrance),
+    box-shadow 220ms ease;
+}
+
+.construyendo-tab:hover {
+  border-color: rgba(234, 241, 251, 0.55);
+  color: var(--siex-blanco);
+  transform: translateY(-1px);
+}
+
+.construyendo-tab[aria-selected="true"] {
+  background-color: var(--siex-azul);
+  border-color: rgba(234, 241, 251, 0.72);
+  color: var(--siex-blanco);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
+    0 6px 20px rgba(7, 84, 188, 0.52);
+}
+
+.construyendo-tab-num {
+  font-size: 0.75rem;
+  color: var(--siex-oro);
+  letter-spacing: 0.04em;
+}
+
+.construyendo-tab[aria-selected="true"] .construyendo-tab-num {
+  color: var(--siex-blanco);
+}
+
+/* ==========================================================================
+   Escenario interactivo de carrusel 3D / profundidad (referencia de video)
+   ========================================================================== */
+.construyendo-stage {
+  position: relative;
+  width: 100%;
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* Flechas laterales Liquid Glass */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+}
+
+.carousel-arrow--prev {
+  left: max(0.25rem, calc(50% - 270px));
+}
+
+.carousel-arrow--next {
+  right: max(0.25rem, calc(50% - 270px));
+}
+
+.carousel-arrow:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* Pista de tarjetas posicionadas en profundidad */
+.carousel-viewport {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  overflow: visible;
+}
+
+/* Tarjeta holográfica Liquid Glass (fiel a la animación de referencia) */
+.holo-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(390px, calc(100vw - 2.5rem));
+  height: 472px;
+  padding: 1.55rem 1.7rem 1.85rem;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 27, 61, 0.86) 0%,
+    rgba(10, 27, 61, 0.92) 64%,
+    rgba(7, 84, 188, 0.56) 100%
+  );
+  border: 1px solid rgba(234, 241, 251, 0.28);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -22px 44px rgba(7, 84, 188, 0.38),
+    inset 0 -2px 10px rgba(234, 241, 251, 0.55),
+    0 26px 64px rgba(0, 0, 0, 0.52),
+    0 12px 38px rgba(7, 84, 188, 0.34);
+  overflow: hidden;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms ease,
+    filter 540ms ease,
+    box-shadow 540ms ease,
+    border-color 480ms ease;
+}
+
+/* Cuadrícula técnica interna luminosa (como en la animación de referencia) */
+.holo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(rgba(234, 241, 251, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 241, 251, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 55%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 55%, transparent 92%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Halo luminoso en el borde inferior de cada tarjeta activa */
+.holo-card::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -2px;
+  height: 5px;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    90deg,
+    rgba(7, 84, 188, 0) 0%,
+    rgba(234, 241, 251, 0.95) 35%,
+    var(--siex-blanco) 50%,
+    rgba(234, 241, 251, 0.95) 65%,
+    rgba(7, 84, 188, 0) 100%
+  );
+  box-shadow:
+    0 0 18px rgba(234, 241, 251, 0.85),
+    0 0 38px rgba(7, 84, 188, 0.95);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.35;
+  transition: opacity 420ms ease;
+}
+
+/* Variante con matiz Verde Territorio para Laboratorios y Turismo científico */
+.holo-card--verde {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 27, 61, 0.88) 0%,
+    rgba(10, 27, 61, 0.92) 62%,
+    rgba(0, 147, 69, 0.38) 88%,
+    rgba(7, 84, 188, 0.48) 100%
+  );
+}
+
+.holo-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Estados espaciales del carrusel (posicionamiento fluido 0, ±1, ±2) */
+.holo-card[data-pos="0"] {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  filter: none;
+  z-index: 6;
+  cursor: default;
+  border-color: rgba(234, 241, 251, 0.56);
+}
+
+.holo-card[data-pos="0"]::after {
+  opacity: 1;
+}
+
+.holo-card[data-pos="-1"] {
+  transform: translate(calc(-50% - 430px), -50%) scale(0.88);
+  opacity: 0.44;
+  filter: blur(1px);
+  z-index: 4;
+}
+
+.holo-card[data-pos="1"] {
+  transform: translate(calc(-50% + 430px), -50%) scale(0.88);
+  opacity: 0.44;
+  filter: blur(1px);
+  z-index: 4;
+}
+
+.holo-card[data-pos="-1"]:hover,
+.holo-card[data-pos="1"]:hover {
+  opacity: 0.68;
+  filter: blur(0px);
+}
+
+.holo-card[data-pos="-2"] {
+  transform: translate(calc(-50% - 760px), -50%) scale(0.76);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.holo-card[data-pos="2"] {
+  transform: translate(calc(-50% + 760px), -50%) scale(0.76);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Cabecera superior de la tarjeta (píldora técnica en esquina superior derecha) */
+.holo-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.holo-card-index {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--siex-oro);
+}
+
+.holo-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--siex-radius-pill);
+  border: 1px solid rgba(234, 241, 251, 0.28);
+  background: rgba(234, 241, 251, 0.1);
+  color: var(--siex-bruma);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Ilustración SVG holográfica central */
+.holo-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 162px;
+  margin: 0.15rem 0;
+}
+
+.holo-svg {
+  width: 176px;
+  height: 156px;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 8px rgba(234, 241, 251, 0.45))
+    drop-shadow(0 0 18px rgba(7, 84, 188, 0.65));
+}
+
+.holo-svg .stroke-main {
+  stroke: var(--siex-bruma);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.holo-svg .stroke-accent {
+  stroke: var(--siex-azul);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.holo-svg .stroke-verde {
+  stroke: var(--siex-verde);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.holo-svg .fill-oro {
+  fill: var(--siex-oro);
+}
+
+.holo-svg .fill-bruma {
+  fill: var(--siex-bruma);
+}
+
+/* Micro-animaciones suaves activas únicamente en la tarjeta enfocada */
+.holo-card[data-pos="0"] .anim-twinkle {
+  animation: holoTwinkle 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.holo-card[data-pos="0"] .anim-twinkle-delay {
+  animation: holoTwinkle 3.2s ease-in-out 1.4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.holo-card[data-pos="0"] .anim-spin-slow {
+  animation: holoSpin 18s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.holo-card[data-pos="0"] .anim-float {
+  animation: holoFloat 4.2s ease-in-out infinite;
+}
+
+.holo-card[data-pos="0"] .anim-pulse-node {
+  animation: holoPulseNode 2.4s ease-in-out infinite;
+}
+
+.holo-card[data-pos="0"] .anim-compass {
+  animation: holoCompass 5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Bloque textual con entrada nítida tipo enfoque óptico */
+.holo-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  opacity: 0.72;
+  transform: translateY(6px);
+  transition: opacity 420ms ease 100ms, transform 460ms var(--siex-ease-entrance) 100ms;
+}
+
+.holo-card[data-pos="0"] .holo-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.holo-card-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--siex-blanco);
+}
+
+.holo-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--siex-blanco);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+}
+
+.holo-bullet--verde {
+  background-color: var(--siex-verde);
+  box-shadow: 0 0 10px rgba(0, 147, 69, 0.9);
+}
+
+.holo-card-desc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.56;
+  color: var(--siex-bruma);
+}
+
+/* Detalle gráfico inferior (telemetría para Laboratorios / micro-tags) */
+.holo-card-foot {
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(234, 241, 251, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.holo-mini-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.holo-mini-tag {
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--siex-radius-pill);
+  background: rgba(234, 241, 251, 0.1);
+  border: 1px solid rgba(234, 241, 251, 0.22);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+}
+
+.holo-telemetry-svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+/* ==========================================================================
+   Barra inferior de controles del carrusel (progreso + autoplay + contador)
+   ========================================================================== */
+.carousel-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.carousel-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-dot {
+  width: 28px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--siex-radius-pill);
+  background-color: rgba(234, 241, 251, 0.22);
+  cursor: pointer;
+  transition: width 260ms var(--siex-ease-entrance), background-color 220ms ease;
+}
+
+.carousel-dot:hover {
+  background-color: rgba(234, 241, 251, 0.5);
+}
+
+.carousel-dot[aria-selected="true"] {
+  width: 52px;
+  background: linear-gradient(90deg, var(--siex-azul) 0%, var(--siex-oro) 100%);
+}
+
+.carousel-status {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--siex-bruma);
+  min-width: 52px;
+  text-align: center;
+}
+
+.carousel-autoplay-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   Recuadro integrador de cierre (misma sección)
+   ========================================================================== */
+.construyendo-closing {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+.construyendo-closing-text {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.65vw, 1.22rem);
+  line-height: 1.64;
+  color: var(--siex-blanco);
+}
+
+.construyendo-closing-text strong {
+  color: var(--siex-oro);
+  font-weight: 700;
+}
+
+.construyendo-closing-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(234, 241, 251, 0.16);
+}
+
+.construyendo-closing-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--siex-bruma);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Keyframes holográficos
+   ========================================================================== */
+@keyframes holoTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.8); }
+}
+
+@keyframes holoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes holoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes holoPulseNode {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes holoCompass {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg); }
+}
+
+/* ==========================================================================
+   Responsivo: PC, Tablet y Celular
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .construyendo-section {
+    scroll-margin-top: 112px;
+  }
+  .holo-card[data-pos="-1"] {
+    transform: translate(calc(-50% - 340px), -50%) scale(0.84);
+    opacity: 0.28;
+  }
+  .holo-card[data-pos="1"] {
+    transform: translate(calc(-50% + 340px), -50%) scale(0.84);
+    opacity: 0.28;
+  }
+  .carousel-arrow--prev {
+    left: 0.5rem;
+  }
+  .carousel-arrow--next {
+    right: 0.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .construyendo-stage,
+  .carousel-viewport {
+    min-height: 465px;
+    height: 465px;
+  }
+  .construyendo-stage {
+    margin-bottom: 0.75rem;
+  }
+  .holo-card {
+    width: min(350px, calc(100vw - 2rem));
+    height: 452px;
+    padding: 1.35rem 1.35rem 1.55rem;
+  }
+  .holo-visual {
+    height: 142px;
+  }
+  .holo-svg {
+    width: 152px;
+    height: 136px;
+  }
+  .holo-card[data-pos="-1"],
+  .holo-card[data-pos="1"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .carousel-arrow {
+    top: auto;
+    bottom: -52px;
+    transform: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .carousel-arrow:hover {
+    transform: scale(1.04);
+  }
+  .carousel-arrow--prev {
+    left: 0.25rem;
+  }
+  .carousel-arrow--next {
+    right: 0.25rem;
+  }
+  .carousel-controls-bar {
+    margin-top: 0.75rem;
+    padding: 0 3.1rem;
+    gap: 0.55rem;
+  }
+  .carousel-progress-wrap {
+    gap: 0.35rem;
+  }
+  .carousel-dot {
+    width: 14px;
+  }
+  .carousel-dot[aria-selected="true"] {
+    width: 26px;
+  }
+  .carousel-status {
+    font-size: 0.8125rem;
+    min-width: 44px;
+  }
+  .carousel-autoplay-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .construyendo-closing {
+    flex-direction: column;
+    text-align: center;
+  }
+  .construyendo-closing-brand {
+    padding-left: 0;
+    padding-top: 1rem;
+    border-left: 0;
+    border-top: 1px solid rgba(234, 241, 251, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-card,
+  .holo-copy,
+  .anim-twinkle,
+  .anim-twinkle-delay,
+  .anim-spin-slow,
+  .anim-float,
+  .anim-pulse-node,
+  .anim-compass {
+    animation: none !important;
+    transition: none !important;
+  }
+}

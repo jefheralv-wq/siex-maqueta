@@ -1,0 +1,629 @@
+/* ==========================================================================
+   SIE-X · Selección 7: COMUNIDAD
+   "SIE-X también es tuyo. Construyámoslo juntos."
+   Fotografías reales de la comunidad de Macaravita + Liquid Glass futurista.
+   Cumplimiento estricto: HEX oficiales, 60/25/10/5, Arial único, WCAG AA.
+   ========================================================================== */
+
+.comunidad-section {
+  position: relative;
+  background-color: var(--siex-noche);
+  color: var(--siex-blanco);
+  padding: clamp(3.75rem, 7vw, 6rem) 0 clamp(4.25rem, 7.5vw, 6.25rem);
+  scroll-margin-top: 76px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.comunidad-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 52% at 18% 20%, rgba(0, 147, 69, 0.17) 0%, rgba(10, 27, 61, 0) 68%),
+    radial-gradient(ellipse 58% 48% at 84% 74%, rgba(7, 84, 188, 0.28) 0%, rgba(10, 27, 61, 0) 68%),
+    radial-gradient(ellipse 36% 30% at 50% 95%, rgba(242, 182, 50, 0.08) 0%, rgba(10, 27, 61, 0) 68%);
+}
+
+.comunidad-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(234, 241, 251, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 241, 251, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 82% 80% at 50% 45%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 80% at 50% 45%, #000 32%, transparent 100%);
+}
+
+.comunidad-section .portal-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   1. Cabecera editorial + Collage fotográfico de la comunidad
+   ========================================================================== */
+.comunidad-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 3.5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.comunidad-eyebrow {
+  margin: 0 0 1.1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.comunidad-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.015em;
+  color: var(--siex-blanco);
+}
+
+.comunidad-story {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.comunidad-lead {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.55vw, 1.1875rem);
+  font-weight: 700;
+  line-height: 1.56;
+  color: var(--siex-blanco);
+}
+
+.comunidad-text {
+  margin: 0;
+  font-size: 1.03125rem;
+  line-height: 1.66;
+  color: var(--siex-bruma);
+}
+
+/* Collage de 3 fotografías reales de comunidad en marcos Liquid Glass */
+.comunidad-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.community-photo-btn {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(234, 241, 251, 0.3);
+  background-color: var(--siex-noche);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    0 18px 42px rgba(0, 0, 0, 0.42),
+    -8px 8px 24px rgba(7, 84, 188, 0.2),
+    8px 8px 24px rgba(0, 147, 69, 0.14);
+  cursor: pointer;
+  display: block;
+  text-align: left;
+  transition:
+    transform 260ms var(--siex-ease-entrance),
+    box-shadow 260ms var(--siex-ease-entrance),
+    border-color 260ms ease;
+}
+
+.community-photo-btn:hover {
+  transform: translateY(-3px);
+  border-color: rgba(234, 241, 251, 0.58);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.56),
+    0 24px 52px rgba(0, 0, 0, 0.5),
+    -10px 10px 28px rgba(7, 84, 188, 0.28);
+}
+
+.community-photo-btn--main {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.community-photo-btn--sub {
+  aspect-ratio: 16 / 10;
+}
+
+.community-photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  transition: transform 520ms var(--siex-ease-entrance);
+}
+
+.community-photo-btn:hover img {
+  transform: scale(1.04);
+}
+
+.community-photo-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 27, 61, 0.86) 0%,
+    rgba(10, 27, 61, 0.16) 44%,
+    rgba(10, 27, 61, 0) 75%
+  );
+  pointer-events: none;
+}
+
+.community-photo-caption {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 12px;
+  background: rgba(10, 27, 61, 0.76);
+  border: 1px solid rgba(234, 241, 251, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--siex-blanco);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   2. ¿Qué encontrarás aquí? (6 tarjetas cristalinas en 3x2)
+   ========================================================================== */
+.comunidad-encontraras {
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.comunidad-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.comunidad-subhead-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  color: var(--siex-blanco);
+}
+
+.comunidad-subhead-tag {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--siex-bruma);
+}
+
+.encontraras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.encontraras-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.25rem 1.35rem;
+  transition: transform 240ms var(--siex-ease-entrance), border-color 240ms ease;
+}
+
+.encontraras-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(234, 241, 251, 0.45);
+}
+
+.encontraras-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(7, 84, 188, 0.65) 0%, rgba(10, 27, 61, 0.85) 100%);
+  border: 1px solid rgba(234, 241, 251, 0.28);
+  color: var(--siex-blanco);
+  flex-shrink: 0;
+}
+
+.encontraras-icon--verde {
+  background: linear-gradient(145deg, rgba(0, 147, 69, 0.65) 0%, rgba(10, 27, 61, 0.85) 100%);
+  border-color: rgba(0, 147, 69, 0.55);
+}
+
+.encontraras-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.encontraras-text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--siex-blanco);
+}
+
+/* ==========================================================================
+   3. Doble bloque insignia: Proponer + Espacio Jóvenes SIE-X
+   ========================================================================== */
+.comunidad-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* Tarjeta izquierda: Una comunidad que también puede proponer */
+.proponer-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 3.2vw, 2.4rem);
+  background: linear-gradient(
+    142deg,
+    rgba(234, 241, 251, 0.13) 0%,
+    rgba(10, 27, 61, 0.84) 52%,
+    rgba(0, 147, 69, 0.24) 100%
+  );
+}
+
+.proponer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.proponer-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--siex-bruma);
+}
+
+.proponer-title {
+  margin: 0.85rem 0 1rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--siex-blanco);
+}
+
+.proponer-questions {
+  margin: 0;
+  font-size: 1.03125rem;
+  line-height: 1.68;
+  color: var(--siex-bruma);
+}
+
+.proponer-questions strong {
+  color: var(--siex-blanco);
+}
+
+.proponer-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+/* Tarjeta derecha: Espacio Jóvenes SIE-X (con foto real de los jóvenes) */
+.jovenes-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(234, 241, 251, 0.12) 0%,
+    rgba(10, 27, 61, 0.86) 54%,
+    rgba(7, 84, 188, 0.32) 100%
+  );
+}
+
+.jovenes-media-btn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(234, 241, 251, 0.18);
+  overflow: hidden;
+  background-color: var(--siex-noche);
+  cursor: pointer;
+  display: block;
+}
+
+.jovenes-media-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+  transition: transform 520ms var(--siex-ease-entrance);
+}
+
+.jovenes-media-btn:hover img {
+  transform: scale(1.04);
+}
+
+.jovenes-media-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 27, 61, 0.82) 0%,
+    rgba(10, 27, 61, 0.12) 48%,
+    rgba(10, 27, 61, 0) 80%
+  );
+  pointer-events: none;
+}
+
+.jovenes-media-badge {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.85rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--siex-radius-pill);
+  background: rgba(10, 27, 61, 0.82);
+  border: 1px solid rgba(234, 241, 251, 0.3);
+  backdrop-filter: blur(12px);
+  color: var(--siex-blanco);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jovenes-body {
+  padding: clamp(1.45rem, 2.8vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  flex: 1;
+}
+
+.jovenes-title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--siex-blanco);
+}
+
+.jovenes-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--siex-bruma);
+}
+
+.jovenes-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.jovenes-tag {
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--siex-radius-pill);
+  border: 1px solid rgba(234, 241, 251, 0.24);
+  background: rgba(7, 84, 188, 0.28);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+}
+
+/* ==========================================================================
+   4. Modal Liquid Glass "Comparte tu iniciativa"
+   ========================================================================== */
+.iniciativa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(10, 27, 61, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.iniciativa-modal[hidden] {
+  display: none;
+}
+
+.iniciativa-dialog {
+  width: min(560px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(234, 241, 251, 0.28) transparent;
+  padding: clamp(1.35rem, 2.6vw, 1.95rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.iniciativa-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.iniciativa-dialog-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+}
+
+.iniciativa-dialog-sub {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--siex-bruma);
+}
+
+.iniciativa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.iniciativa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.iniciativa-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--siex-bruma);
+}
+
+.iniciativa-input,
+.iniciativa-select,
+.iniciativa-textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 241, 251, 0.28);
+  background: rgba(10, 27, 61, 0.78);
+  color: var(--siex-blanco);
+  font-family: var(--siex-fuente);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.iniciativa-textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.iniciativa-input:focus,
+.iniciativa-select:focus,
+.iniciativa-textarea:focus {
+  border-color: var(--siex-oro);
+  outline: none;
+}
+
+.iniciativa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.iniciativa-feedback {
+  margin: 0;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(0, 147, 69, 0.22);
+  border: 1px solid rgba(0, 147, 69, 0.65);
+  color: var(--siex-blanco);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.iniciativa-feedback[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsivo: PC, Tablet y Celular
+   ========================================================================== */
+@media (max-width: 1320px) {
+  .comunidad-section {
+    scroll-margin-top: 112px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .comunidad-top-grid,
+  .comunidad-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+  .encontraras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .comunidad-section {
+    scroll-margin-top: 140px;
+  }
+}
+
+@media (max-width: 720px) {
+  .comunidad-section {
+    scroll-margin-top: 170px;
+  }
+  .comunidad-collage {
+    grid-template-columns: 1fr;
+  }
+  .community-photo-btn--main {
+    grid-column: span 1;
+  }
+  .encontraras-grid {
+    grid-template-columns: 1fr;
+  }
+  .proponer-cta-row .siex-glass-shell,
+  .proponer-cta-row .siex-glass-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-photo-btn,
+  .community-photo-btn img,
+  .encontraras-item,
+  .jovenes-media-btn img {
+    transition: none;
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Actualizar dominio final antes de publicar en producción
+Sitemap: https://proyectosiex.org/sitemap.xml

@@ -1,0 +1,547 @@
+/* ==========================================================================
+   SIE-X · Selección 8: CAUSAS SIE-X
+   "Pequeñas causas. Grandes avances para el territorio."
+   Estructura institucional lista para recaudo futuro bajo control y cumplimiento.
+   Cumplimiento estricto: HEX oficiales, 60/25/10/5, Arial único, WCAG AA.
+   ========================================================================== */
+
+.causas-section {
+  position: relative;
+  background-color: var(--siex-bruma);
+  color: var(--siex-grafito);
+  padding: clamp(3.75rem, 7vw, 6rem) 0 clamp(4.25rem, 7.5vw, 6.25rem);
+  scroll-margin-top: 76px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.causas-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 44% at 14% 12%, rgba(7, 84, 188, 0.09) 0%, rgba(234, 241, 251, 0) 68%),
+    radial-gradient(ellipse 50% 42% at 88% 72%, rgba(0, 147, 69, 0.08) 0%, rgba(234, 241, 251, 0) 68%);
+}
+
+.causas-section .portal-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   1. Cabecera y texto de apertura
+   ========================================================================== */
+.causas-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.causas-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.85rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(234, 241, 251, 0.8) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    0 8px 18px rgba(10, 27, 61, 0.08);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--siex-bosque);
+}
+
+.causas-descriptor {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.125rem, 1.75vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--siex-azul);
+}
+
+.causas-title {
+  margin: 0;
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--siex-noche);
+}
+
+.causas-intro-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding: clamp(1.5rem, 2.8vw, 2.15rem);
+}
+
+.causas-intro-text {
+  margin: 0;
+  font-size: 1.03125rem;
+  line-height: 1.66;
+  color: var(--siex-grafito);
+}
+
+.causas-intro-text strong {
+  color: var(--siex-noche);
+}
+
+/* ==========================================================================
+   2. Ejemplo ilustrativo de ficha (Dark Noche Macaravita Liquid Glass)
+   Marcado explícitamente como NO PUBLICAR COMO CAMPAÑA REAL
+   ========================================================================== */
+.causa-demo-card {
+  padding: clamp(1.6rem, 3.4vw, 2.5rem);
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+  background: linear-gradient(
+    138deg,
+    rgba(10, 27, 61, 0.97) 0%,
+    rgba(10, 27, 61, 0.93) 56%,
+    rgba(7, 84, 188, 0.44) 100%
+  );
+  color: var(--siex-bruma);
+}
+
+/* Franja visible de aviso ilustrativo (control institucional) */
+.causa-demo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 14px;
+  background: rgba(242, 182, 50, 0.14);
+  border: 1px solid rgba(242, 182, 50, 0.55);
+}
+
+.causa-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--siex-oro);
+}
+
+.causa-demo-gate-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--siex-radius-pill);
+  background: rgba(10, 27, 61, 0.82);
+  border: 1px solid rgba(234, 241, 251, 0.28);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+}
+
+.causa-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: center;
+}
+
+.causa-demo-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--siex-blanco);
+}
+
+.causa-demo-detail {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--siex-bruma);
+}
+
+.causa-demo-detail strong {
+  color: var(--siex-blanco);
+}
+
+.causa-demo-disclaimer {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(234, 241, 251, 0.08);
+  border-left: 3px solid var(--siex-oro);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--siex-bruma);
+}
+
+/* Panel derecho de avance ilustrativo sobre Noche (#0A1B3D) */
+.causa-progress-panel {
+  padding: 1.35rem 1.45rem;
+  border-radius: 18px;
+  background: rgba(10, 27, 61, 0.72);
+  border: 1px solid rgba(234, 241, 251, 0.22);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.causa-progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Cifra >= 24 pt en Oro Estelar sobre Noche (9,3:1) */
+.causa-pct-figure {
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--siex-oro);
+}
+
+.causa-pct-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--siex-bruma);
+}
+
+.causa-meter-track {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--siex-radius-pill);
+  background: rgba(234, 241, 251, 0.14);
+  overflow: hidden;
+  border: 1px solid rgba(234, 241, 251, 0.18);
+}
+
+.causa-meter-fill {
+  height: 100%;
+  width: 35%;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--siex-azul) 0%,
+    var(--siex-verde) 65%,
+    var(--siex-oro) 100%
+  );
+  box-shadow: 0 0 14px rgba(242, 182, 50, 0.45);
+}
+
+.causa-amounts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.causa-amount-box {
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(7, 84, 188, 0.16);
+  border: 1px solid rgba(234, 241, 251, 0.14);
+}
+
+.causa-amount-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--siex-bruma);
+  margin-bottom: 0.2rem;
+}
+
+.causa-amount-val {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--siex-blanco);
+}
+
+.causa-action-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.causa-locked-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--siex-radius-pill);
+  border: 1px dashed rgba(234, 241, 251, 0.36);
+  background: rgba(10, 27, 61, 0.65);
+  color: var(--siex-bruma);
+  font-family: var(--siex-fuente);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   3. Posibles causas iniciales (6 recuadros Liquid Glass claros en 3x2)
+   ========================================================================== */
+.causas-list-block {
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.causas-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.causas-subhead-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--siex-noche);
+}
+
+.causas-subhead-pill {
+  padding: 0.38rem 0.88rem;
+  border-radius: var(--siex-radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--siex-bosque);
+  box-shadow: 0 6px 14px rgba(10, 27, 61, 0.06);
+}
+
+.causas-initial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.causa-seed-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.45rem 1.55rem;
+}
+
+.causa-seed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.causa-seed-status {
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--siex-radius-pill);
+  background: rgba(7, 84, 188, 0.1);
+  color: var(--siex-azul);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.causa-seed-status--verde {
+  background: rgba(0, 112, 58, 0.11);
+  color: var(--siex-bosque);
+}
+
+.causa-seed-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--siex-noche);
+}
+
+.causa-seed-bar {
+  height: 3px;
+  width: 44px;
+  border-radius: var(--siex-radius-pill);
+  background-color: var(--siex-azul);
+}
+
+.causa-seed-bar--verde {
+  background-color: var(--siex-verde);
+}
+
+/* ==========================================================================
+   4. Transparencia obligatoria (9 campos) + Condiciones de control y cumplimiento
+   ========================================================================== */
+.causas-governance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.causas-gov-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 2.8vw, 2.15rem);
+}
+
+.causas-gov-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--siex-bosque);
+}
+
+.causas-gov-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--siex-noche);
+}
+
+.ficha-schema-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.ficha-schema-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.68rem 0.78rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(7, 84, 188, 0.14);
+  font-size: 0.9375rem;
+  line-height: 1.42;
+  color: var(--siex-grafito);
+}
+
+.ficha-schema-item--full {
+  grid-column: span 2;
+}
+
+.ficha-schema-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background-color: var(--siex-azul);
+  color: var(--siex-blanco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.control-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--siex-grafito);
+}
+
+.control-highlight {
+  margin: 0;
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(7, 84, 188, 0.08);
+  border-left: 4px solid var(--siex-azul);
+  font-size: 0.96875rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--siex-noche);
+}
+
+.control-it-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  background-color: var(--siex-noche);
+  color: var(--siex-bruma);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.control-it-box strong {
+  color: var(--siex-blanco);
+}
+
+/* ==========================================================================
+   Responsivo: PC, Tablet y Celular
+   ========================================================================== */
+@media (max-width: 1220px) {
+  .causas-section {
+    scroll-margin-top: 112px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .causas-top-grid,
+  .causa-demo-grid,
+  .causas-governance-grid {
+    grid-template-columns: 1fr;
+  }
+  .causas-initial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .causas-section {
+    scroll-margin-top: 140px;
+  }
+}
+
+@media (max-width: 720px) {
+  .causas-section {
+    scroll-margin-top: 76px;
+  }
+  .causas-initial-grid,
+  .ficha-schema-list {
+    grid-template-columns: 1fr;
+  }
+  .ficha-schema-item--full {
+    grid-column: span 1;
+  }
+  .causa-amounts-grid {
+    grid-template-columns: 1fr;
+  }
+  .control-it-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

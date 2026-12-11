@@ -1,0 +1,619 @@
+/* ==========================================================================
+   SIE-X · Sistema de Recuadros y Controles "Liquid Glass" Institucional
+   Inspirado en docs/referencia-recuadros-glass.jpg
+   Estética cristalina prismática de alto nivel institucional y futurista,
+   construida EXCLUSIVAMENTE con la paleta oficial HEX y tipografía Arial.
+   ========================================================================== */
+
+/* Cápsula / bisel exterior de cristal óptico sobre Noche Macaravita */
+.siex-glass-shell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    145deg,
+    rgba(234, 241, 251, 0.2) 0%,
+    rgba(10, 27, 61, 0.56) 52%,
+    rgba(7, 84, 188, 0.24) 100%
+  );
+  border: 1px solid rgba(234, 241, 251, 0.34);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -2px 6px rgba(10, 27, 61, 0.65),
+    0 14px 36px rgba(10, 27, 61, 0.72),
+    -10px 6px 24px rgba(7, 84, 188, 0.24),
+    10px 6px 24px rgba(242, 182, 50, 0.16);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* Destello óptico prismático en bordes (Azul Frontera + Bruma + Verde + Oro) */
+.siex-glass-shell::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(234, 241, 251, 0.72) 0%,
+    rgba(7, 84, 188, 0.65) 36%,
+    rgba(0, 147, 69, 0.35) 68%,
+    rgba(242, 182, 50, 0.72) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Cápsula ligera de cristal para navegación o pastillas sobre oscuro */
+.siex-glass-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    145deg,
+    rgba(234, 241, 251, 0.14) 0%,
+    rgba(10, 27, 61, 0.68) 60%,
+    rgba(7, 84, 188, 0.22) 100%
+  );
+  border: 1px solid rgba(234, 241, 251, 0.28);
+  color: var(--siex-bruma);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -2px 5px rgba(10, 27, 61, 0.52),
+    0 8px 20px rgba(10, 27, 61, 0.42);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+
+/* Botón base Liquid Glass (Arial Bold, WCAG AA+) */
+.siex-glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.82rem 2rem;
+  border-radius: var(--siex-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-family: var(--siex-fuente);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 240ms var(--siex-ease-entrance),
+    box-shadow 260ms var(--siex-ease-entrance),
+    filter 240ms ease;
+}
+
+.siex-glass-btn--entry {
+  padding: 0.85rem 2.25rem;
+  font-size: 1.0625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.siex-glass-btn--sm {
+  min-height: 40px;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+}
+
+/* Cúpula especular superior de cristal */
+.siex-glass-btn::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 2px;
+  height: 46%;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.08) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Barrido de luz al pasar el cursor */
+.siex-glass-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 620ms var(--siex-ease-entrance);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.siex-glass-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+.siex-glass-btn:hover::after {
+  transform: translateX(130%);
+}
+
+.siex-glass-btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.siex-glass-btn:active {
+  transform: translateY(0.5px) scale(0.99);
+}
+
+/* CTA destacado oficial: Oro Estelar (#F2B632) + Noche Macaravita (#0A1B3D) — 9,3:1 */
+.siex-glass-btn--cta {
+  background-color: var(--siex-oro);
+  color: var(--siex-noche);
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.52),
+    inset 0 -3px 8px rgba(10, 27, 61, 0.24),
+    0 8px 24px rgba(242, 182, 50, 0.34);
+}
+
+.siex-glass-btn--cta:hover {
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.64),
+    inset 0 -3px 8px rgba(10, 27, 61, 0.24),
+    0 12px 32px rgba(242, 182, 50, 0.5);
+}
+
+/* Botón principal oficial: Azul Frontera (#0754BC) + Blanco (#FFFFFF) — 7,0:1 */
+.siex-glass-btn--primary {
+  background-color: var(--siex-azul);
+  color: var(--siex-blanco);
+  border-color: rgba(234, 241, 251, 0.52);
+  box-shadow:
+    inset 0 2px 3px rgba(234, 241, 251, 0.42),
+    inset 0 -4px 10px rgba(10, 27, 61, 0.48),
+    0 8px 26px rgba(7, 84, 188, 0.46);
+}
+
+.siex-glass-btn--primary:hover {
+  box-shadow:
+    inset 0 2px 4px rgba(234, 241, 251, 0.56),
+    inset 0 -4px 10px rgba(10, 27, 61, 0.48),
+    0 12px 34px rgba(7, 84, 188, 0.62);
+}
+
+/* Botón secundario cristalino sobre Noche Macaravita */
+.siex-glass-btn--secondary {
+  background: linear-gradient(
+    160deg,
+    rgba(234, 241, 251, 0.16) 0%,
+    rgba(10, 27, 61, 0.68) 100%
+  );
+  color: var(--siex-blanco);
+  border-color: rgba(234, 241, 251, 0.36);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 6px rgba(10, 27, 61, 0.55),
+    0 8px 22px rgba(10, 27, 61, 0.5);
+}
+
+/* Botón cuadrado de ícono en cristal */
+.siex-glass-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(234, 241, 251, 0.34);
+  background: linear-gradient(
+    145deg,
+    rgba(234, 241, 251, 0.18) 0%,
+    rgba(10, 27, 61, 0.66) 55%,
+    rgba(7, 84, 188, 0.24) 100%
+  );
+  color: var(--siex-bruma);
+  cursor: pointer;
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 5px rgba(10, 27, 61, 0.55),
+    0 8px 20px rgba(10, 27, 61, 0.55),
+    4px 4px 14px rgba(242, 182, 50, 0.12);
+  transition:
+    transform 200ms var(--siex-ease-entrance),
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.siex-glass-icon:hover {
+  transform: translateY(-1.5px);
+  color: var(--siex-blanco);
+  border-color: rgba(234, 241, 251, 0.62);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 5px rgba(10, 27, 61, 0.55),
+    0 10px 24px rgba(7, 84, 188, 0.42);
+}
+
+.siex-glass-icon[aria-pressed="true"] {
+  border-color: var(--siex-oro);
+  color: var(--siex-oro);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
+    0 8px 22px rgba(242, 182, 50, 0.25);
+}
+
+.siex-glass-icon[hidden] {
+  display: none;
+}
+
+.siex-glass-icon svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.siex-glass-icon svg[hidden] {
+  display: none;
+}
+
+/* Ficha de ícono en cristal sobre fondo claro Bruma (referencia tile cuadrado superior derecho) */
+.siex-glass-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(234, 241, 251, 0.72) 60%,
+    rgba(7, 84, 188, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 5px rgba(7, 84, 188, 0.14),
+    0 8px 18px rgba(10, 27, 61, 0.1),
+    -4px 5px 12px rgba(7, 84, 188, 0.12),
+    4px 5px 12px rgba(242, 182, 50, 0.12);
+  color: var(--siex-azul);
+  flex-shrink: 0;
+}
+
+.siex-glass-tile--verde {
+  color: var(--siex-verde);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 5px rgba(0, 147, 69, 0.16),
+    0 8px 18px rgba(10, 27, 61, 0.1),
+    -4px 5px 12px rgba(0, 147, 69, 0.14),
+    4px 5px 12px rgba(7, 84, 188, 0.1);
+}
+
+.siex-glass-tile svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Recuadro / Tarjeta Liquid Glass sobre Noche Macaravita (#0A1B3D) */
+.siex-glass-card {
+  position: relative;
+  border-radius: 22px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: linear-gradient(
+    145deg,
+    rgba(234, 241, 251, 0.12) 0%,
+    rgba(10, 27, 61, 0.72) 55%,
+    rgba(7, 84, 188, 0.18) 100%
+  );
+  border: 1px solid rgba(234, 241, 251, 0.28);
+  color: var(--siex-bruma);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 8px rgba(10, 27, 61, 0.62),
+    0 20px 48px rgba(10, 27, 61, 0.68),
+    -10px 10px 28px rgba(7, 84, 188, 0.18),
+    10px 10px 28px rgba(242, 182, 50, 0.12);
+  overflow: hidden;
+}
+
+.siex-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0) 36%,
+    rgba(242, 182, 50, 0.06) 86%,
+    rgba(7, 84, 188, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+.siex-glass-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(234, 241, 251, 0.56) 0%,
+    rgba(7, 84, 188, 0.42) 38%,
+    rgba(0, 147, 69, 0.28) 70%,
+    rgba(242, 182, 50, 0.48) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.siex-glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Recuadro / Tarjeta Liquid Glass sobre Bruma (#EAF1FB) — fiel a la referencia */
+.siex-glass-card--light {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(234, 241, 251, 0.7) 58%,
+    rgba(255, 255, 255, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  color: var(--siex-grafito);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -3px 8px rgba(7, 84, 188, 0.1),
+    0 18px 40px rgba(10, 27, 61, 0.1),
+    -9px 9px 24px rgba(7, 84, 188, 0.11),
+    9px 9px 24px rgba(242, 182, 50, 0.11);
+  transition:
+    transform 260ms var(--siex-ease-entrance),
+    box-shadow 260ms var(--siex-ease-entrance);
+}
+
+.siex-glass-card--light::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(7, 84, 188, 0.06) 80%,
+    rgba(0, 147, 69, 0.06) 100%
+  );
+}
+
+.siex-glass-card--light::after {
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(7, 84, 188, 0.36) 36%,
+    rgba(0, 147, 69, 0.24) 68%,
+    rgba(242, 182, 50, 0.38) 100%
+  );
+  opacity: 0.82;
+}
+
+.siex-glass-card--interactive:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -3px 8px rgba(7, 84, 188, 0.14),
+    0 24px 48px rgba(10, 27, 61, 0.14),
+    -12px 12px 28px rgba(7, 84, 188, 0.16),
+    12px 12px 28px rgba(242, 182, 50, 0.15);
+}
+
+/* ==========================================================================
+   Suiche Liquid Glass de idioma (ES / EN) en barra superior
+   Inspirado en el interruptor cristalino de docs/referencia-recuadros-glass.jpg
+   ========================================================================== */
+.siex-lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: var(--siex-radius-pill);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 200ms var(--siex-ease-entrance);
+}
+
+.siex-lang-switch:hover {
+  transform: translateY(-1px);
+}
+
+.siex-lang-switch:active {
+  transform: translateY(0.5px);
+}
+
+.siex-lang-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 78px;
+  height: 38px;
+  padding: 3px;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    145deg,
+    rgba(7, 84, 188, 0.44) 0%,
+    rgba(10, 27, 61, 0.86) 64%,
+    rgba(7, 84, 188, 0.28) 100%
+  );
+  border: 1px solid rgba(234, 241, 251, 0.36);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 7px rgba(10, 27, 61, 0.65),
+    0 6px 18px rgba(10, 27, 61, 0.48),
+    -3px 3px 12px rgba(7, 84, 188, 0.22);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  overflow: hidden;
+  transition:
+    background 280ms ease,
+    border-color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+.siex-lang-track::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 2px;
+  height: 40%;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.siex-lang-switch:hover .siex-lang-track {
+  border-color: rgba(234, 241, 251, 0.62);
+}
+
+.siex-lang-switch[aria-checked="true"] .siex-lang-track {
+  background: linear-gradient(
+    145deg,
+    rgba(0, 147, 69, 0.78) 0%,
+    rgba(0, 112, 58, 0.94) 60%,
+    rgba(10, 27, 61, 0.78) 100%
+  );
+  border-color: rgba(234, 241, 251, 0.56);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.46),
+    inset 0 -3px 7px rgba(10, 27, 61, 0.52),
+    0 6px 20px rgba(0, 147, 69, 0.36),
+    4px 3px 14px rgba(0, 147, 69, 0.24);
+}
+
+.siex-lang-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    160deg,
+    var(--siex-blanco) 0%,
+    var(--siex-bruma) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(7, 84, 188, 0.22),
+    0 3px 10px rgba(10, 27, 61, 0.44);
+  transform: translateX(0);
+  transition:
+    transform 280ms var(--siex-ease-entrance),
+    box-shadow 240ms ease;
+  z-index: 1;
+}
+
+.siex-lang-switch[aria-checked="true"] .siex-lang-thumb {
+  transform: translateX(100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(0, 112, 58, 0.24),
+    0 3px 10px rgba(10, 27, 61, 0.46);
+}
+
+.siex-lang-code {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--siex-fuente);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  user-select: none;
+  transition: color 220ms ease;
+}
+
+.siex-lang-code--es {
+  color: var(--siex-noche);
+}
+
+.siex-lang-code--en {
+  color: var(--siex-blanco);
+}
+
+.siex-lang-switch[aria-checked="true"] .siex-lang-code--es {
+  color: var(--siex-blanco);
+}
+
+.siex-lang-switch[aria-checked="true"] .siex-lang-code--en {
+  color: var(--siex-noche);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siex-glass-btn,
+  .siex-glass-btn::after,
+  .siex-glass-icon,
+  .siex-glass-card--light,
+  .siex-lang-switch,
+  .siex-lang-track,
+  .siex-lang-thumb,
+  .siex-lang-code {
+    transition: none;
+  }
+}

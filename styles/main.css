@@ -228,6 +228,124 @@ body:not(.is-intro-active):not(.is-intro-pending) .entry-gate {
   opacity: 0;
 }
 
+/* ==========================================================================
+   2b. Remate cinematográfico "Bienvenidos a SIE-X" (últimos ~2,2 s de la intro)
+   Capas GPU independientes sobre el video (sin transform en <video> -> 0 titileo)
+   ========================================================================== */
+.entry-welcome-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 64% 56% at 50% 48%, rgba(7, 84, 188, 0.26) 0%, rgba(10, 27, 61, 0.88) 70%),
+    rgba(10, 27, 61, 0.84);
+  transition: opacity 680ms var(--siex-ease-orbital);
+  will-change: opacity;
+}
+
+.entry-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 680ms var(--siex-ease-entrance),
+    transform 680ms var(--siex-ease-entrance);
+  will-change: opacity, transform;
+}
+
+.entry-gate.is-welcome-phase .entry-welcome-veil {
+  opacity: 1;
+}
+
+.entry-gate.is-welcome-phase .entry-welcome-overlay {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.entry-welcome-card {
+  width: min(680px, 100%);
+  padding: clamp(2rem, 4.5vw, 3rem) clamp(1.5rem, 4vw, 3.25rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  background: linear-gradient(
+    145deg,
+    rgba(234, 241, 251, 0.14) 0%,
+    rgba(10, 27, 61, 0.82) 55%,
+    rgba(7, 84, 188, 0.28) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
+    inset 0 -3px 10px rgba(10, 27, 61, 0.72),
+    0 28px 64px rgba(10, 27, 61, 0.82),
+    -14px 12px 36px rgba(7, 84, 188, 0.26),
+    14px 12px 36px rgba(242, 182, 50, 0.18);
+}
+
+.entry-welcome-logo {
+  height: clamp(42px, 6vw, 56px);
+  width: auto;
+}
+
+.entry-welcome-rule {
+  width: min(160px, 42%);
+  height: 2px;
+  border-radius: var(--siex-radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--siex-azul) 0%,
+    var(--siex-verde) 54%,
+    var(--siex-oro) 100%
+  );
+}
+
+.entry-welcome-title {
+  margin: 0.15rem 0 0;
+  font-size: clamp(2.1rem, 5.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--siex-blanco);
+}
+
+.entry-welcome-accent {
+  color: var(--siex-oro);
+}
+
+.entry-welcome-sub {
+  margin: 0;
+  font-size: clamp(1rem, 2.1vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  color: var(--siex-bruma);
+}
+
+.entry-welcome-loc {
+  margin: 0.2rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--siex-bruma);
+  opacity: 0.9;
+}
+
 /* Botón discreto de cierre (solo visible durante repetición manual vía "Intro") */
 .entry-close-btn {
   position: fixed;
@@ -285,6 +403,8 @@ body:not(.is-intro-active):not(.is-intro-pending) .entry-gate {
     scroll-behavior: auto;
   }
   .entry-gate,
+  .entry-welcome-veil,
+  .entry-welcome-overlay,
   .entry-btn-arrow {
     animation: none;
     transition: none;

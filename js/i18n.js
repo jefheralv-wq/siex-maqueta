@@ -30,6 +30,8 @@
 
     'entry.aria': 'SIE-X welcome animation',
     'entry.videoAria': 'Official SIE-X logo animation',
+    'entry.welcomeTitleHtml': 'Welcome to <span class="entry-welcome-accent">SIE-X</span>',
+    'entry.welcomeSub': 'Macaravita Astrophysical Observatory',
     'entry.closeAria': 'Return to main content',
     'entry.closeTitle': 'Close animation',
     'skip.main': 'Skip to main content',

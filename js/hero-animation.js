@@ -13,7 +13,8 @@
   'use strict';
 
   const CONFIG = Object.freeze({
-    autoEnterDurationMs: 4500,
+    welcomeRevealMs: 3500,
+    autoEnterDurationMs: 5700,
     maxWaitBeforeTimerMs: 1200,
     nominalDuration: 8.043,
     endGuard: 0.16,
@@ -79,6 +80,7 @@
     isReady: false,
     videosInitialized: false,
     autoEnterMode: !shouldSkipInitialIntro,
+    welcomeShown: false,
     autoElapsedMs: 0,
     bootTimestampMs: performance.now(),
     lastFrameTs: 0,
@@ -204,6 +206,10 @@
         state.isReady || nowTs - state.bootTimestampMs >= CONFIG.maxWaitBeforeTimerMs;
       if (readyToCount && deltaMs > 0 && deltaMs < 250) {
         state.autoElapsedMs += deltaMs;
+      }
+      if (!state.welcomeShown && state.autoElapsedMs >= CONFIG.welcomeRevealMs) {
+        state.welcomeShown = true;
+        if (dom.gate) dom.gate.classList.add('is-welcome-phase');
       }
       const autoProgress = clamp(state.autoElapsedMs / CONFIG.autoEnterDurationMs, 0, 1);
       if (dom.rhythmBar) {
@@ -396,15 +402,23 @@
 
   function returnToEntry() {
     state.hasEntered = false;
-    state.autoEnterMode = false; // Repetición manual: bucle continuo hasta clic, Esc o ×
+    state.autoEnterMode = true;
+    state.autoElapsedMs = 0;
+    state.welcomeShown = false;
+    state.bootTimestampMs = performance.now();
 
     initVideos();
+    try {
+      if (state.active.readyState >= 1) state.active.currentTime = 0;
+    } catch (_) {}
+
     document.body.classList.add('is-intro-active', 'is-gate-locked');
     window.scrollTo(0, 0);
 
     if (dom.btnCloseIntro) dom.btnCloseIntro.hidden = false;
+    if (dom.rhythmBar) dom.rhythmBar.style.transform = 'scaleX(0)';
 
-    dom.gate.classList.remove('is-hidden');
+    dom.gate.classList.remove('is-hidden', 'is-welcome-phase');
     void dom.gate.offsetWidth;
     dom.gate.classList.remove('is-entering');
     dom.gate.removeAttribute('aria-hidden');
